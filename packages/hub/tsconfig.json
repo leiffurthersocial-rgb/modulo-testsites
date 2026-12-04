@@ -1,0 +1,4 @@
+{
+  "extends": "@modulo/config/tsconfig/react.json",
+  "include": ["src", "../config/ambient.d.ts"]
+}

@@ -1,0 +1,20 @@
+/*
+ * Design tokens for __NAME__. Scoped to the site wrapper, never :root.
+ * If a Figma file exists, these come from its variables (see SITE.md).
+ * Font variables (--nf-*) are set by next/font in src/fonts.ts.
+ */
+[data-site="__SLUG__"] {
+  --site-bg: #fafafa;
+  --site-surface: #ffffff;
+  --site-fg: #111111;
+  --site-muted: #5c5c5c;
+  --site-line: #e4e4e4;
+  --site-accent: #3355ff;
+  --site-accent-fg: #ffffff;
+
+  --site-font-display: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+  --site-font-body: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 12px;
+  --site-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

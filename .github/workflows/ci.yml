@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Work out what changed
+        id: scope
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE=""; fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+
+          if [ -z "$BASE" ]; then CHANGED="$(git ls-files)"; else CHANGED="$(git diff --name-only "$BASE"...HEAD)"; fi
+          # Anything outside sites/ (shared packages, the app, tooling, lockfile) → test every site.
+          if echo "$CHANGED" | grep -qvE '^(sites/|.*\.md$)'; then
+            SITES=""
+          else
+            SITES="$(echo "$CHANGED" | grep -E '^sites/[^_][^/]*/' | cut -d/ -f2 | sort -u | paste -sd, -)"
+            [ -z "$SITES" ] && SITES="none"
+          fi
+          echo "sites=$SITES" >> "$GITHUB_OUTPUT"
+          echo "Changed sites: ${SITES:-all}"
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Registry is in sync
+        run: pnpm registry --check
+
+      - name: Typecheck + lint (affected packages)
+        run: pnpm turbo run typecheck lint ${{ steps.scope.outputs.base && '--affected' || '' }}
+        env:
+          TURBO_SCM_BASE: ${{ steps.scope.outputs.base }}
+
+      - name: Build
+        run: pnpm turbo run build --filter=web
+
+      - name: Install Playwright browser
+        run: pnpm --filter web exec playwright install --with-deps chromium
+
+      - name: Playwright (hub + changed sites + isolation)
+        run: pnpm --filter web test:e2e
+        env:
+          CI: "true"
+          SITES: ${{ steps.scope.outputs.sites }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7

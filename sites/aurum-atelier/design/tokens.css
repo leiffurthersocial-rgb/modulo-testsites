@@ -1,0 +1,16 @@
+/* Aurum Atelier — dark, warm, serif. Scoped to the site wrapper, never :root. */
+[data-site="aurum-atelier"] {
+  --site-bg: #0d0b09;
+  --site-surface: #17130f;
+  --site-fg: #efe6d6;
+  --site-muted: #a89a85;
+  --site-line: #2e2720;
+  --site-accent: #c8a25c;
+  --site-accent-fg: #0d0b09;
+
+  --site-font-display: var(--nf-display), "Cormorant Garamond", Georgia, serif;
+  --site-font-body: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 0px;
+  --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

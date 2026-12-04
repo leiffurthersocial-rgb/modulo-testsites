@@ -1,0 +1,58 @@
+/* The hub's own Tailwind build. Scans only this package. */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-paper: var(--hub-paper);
+  --color-card: var(--hub-card);
+  --color-ink: var(--hub-ink);
+  --color-ink-2: var(--hub-ink-2);
+  --color-ink-3: var(--hub-ink-3);
+  --color-rule: var(--hub-rule);
+  --color-signal: var(--hub-signal);
+  --font-sans: var(--hub-font-sans);
+  --font-mono: var(--hub-font-mono);
+  --ease-hub: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site="hub"] {
+  --hub-paper: #f4f4f1;
+  --hub-card: #ebebe7;
+  --hub-ink: #121212;
+  --hub-ink-2: #4a4a47;
+  --hub-ink-3: #6e6e6a;
+  --hub-rule: #d6d6d1;
+  --hub-signal: #121212;
+  --hub-font-sans: var(--nf-geist), ui-sans-serif, system-ui, sans-serif;
+  --hub-font-mono: var(--nf-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  [data-site="hub"] {
+    background: var(--hub-paper);
+    color: var(--hub-ink);
+    font-family: var(--hub-font-sans);
+    font-feature-settings: "ss01", "tnum";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  [data-site="hub"] ::selection {
+    background: var(--hub-ink);
+    color: var(--hub-paper);
+  }
+  [data-site="hub"] :focus-visible {
+    outline: 1.5px solid var(--hub-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="hub"] * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

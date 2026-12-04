@@ -1,0 +1,60 @@
+/*
+ * __NAME__ — the site's one and only Tailwind build.
+ * source(none) turns off automatic detection; we scan this package's src/ only,
+ * so classes used by the hub or other sites never end up in this bundle.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@import "./design/tokens.css";
+
+/*
+ * Drop Tailwind's default palette and font stacks: the site only gets its own tokens.
+ * Utilities point at the scoped --site-* variables (see tokens.css), which only resolve
+ * inside [data-site="__SLUG__"].
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-surface: var(--site-surface);
+  --color-fg: var(--site-fg);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-fg: var(--site-accent-fg);
+
+  --font-display: var(--site-font-display);
+  --font-body: var(--site-font-body);
+
+  --radius-card: var(--site-radius);
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  [data-site="__SLUG__"] {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-site="__SLUG__"] :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="__SLUG__"] *,
+    [data-site="__SLUG__"] *::before,
+    [data-site="__SLUG__"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@sites/__SLUG__",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./layout": "./src/layout.tsx",
+    "./pages/*": "./src/pages/*.tsx",
+    "./site.config": "./site.config.ts",
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "lint": "eslint . && node ../../scripts/check-tokens.mjs src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modulo/core": "workspace:*",
+    "tailwindcss": "catalog:"
+  },
+  "peerDependencies": {
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@modulo/config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

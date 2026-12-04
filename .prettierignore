@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+.next
+.turbo
+node_modules
+packages/registry/src/generated.ts
+apps/web/public
+playwright-report
+test-results
+*.woff2

@@ -1,0 +1,33 @@
+{
+  "name": "modulo-testsites",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=web",
+    "build": "turbo run build",
+    "start": "pnpm --filter web start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "new-site": "tsx scripts/new-site.ts",
+    "registry": "tsx scripts/registry.ts",
+    "screenshots": "tsx scripts/screenshot.ts",
+    "check:site": "tsx scripts/check-site.ts"
+  },
+  "devDependencies": {
+    "@modulo/config": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}
