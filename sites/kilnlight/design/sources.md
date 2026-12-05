@@ -1,0 +1,8 @@
+# Sources — Kilnlight
+
+| What                     | Source URL                                                    | Author             | License        | What changed                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------- | ------------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Visual style reference   | Screenshot supplied by the user (a launcher-app landing page) | —                  | Reference only | Layout rhythm and colour palette studied; no assets, copy, logos or code reused. Product Hunt-style badge replaced by an invented rating badge. |
+| Inter (typeface)         | https://fontsource.org/fonts/inter                            | Rasmus Andersson   | OFL-1.1        | Latin subset, variable woff2                                                                                                                    |
+| Geist Mono (typeface)    | https://fontsource.org/fonts/geist-mono                       | Vercel             | OFL-1.1        | Latin subset, variable woff2                                                                                                                    |
+| Icons, logo mark, aurora | —                                                             | Original (SVG/CSS) | Original       | —                                                                                                                                               |

@@ -1,0 +1,35 @@
+/*
+ * Kilnlight — dark "aurora" look. Colors sampled from the reference screenshot the user supplied
+ * (style reference only; no assets reused). Scoped to the site wrapper, never :root.
+ */
+[data-site="kilnlight"] {
+  --site-bg: #0a0a0c;
+  --site-surface: #121215;
+  --site-surface-2: #1a1a1e;
+  --site-fg: #f4f4f3;
+  --site-muted: #a6a6ad;
+  --site-faint: #85858d;
+  --site-line: rgb(255 255 255 / 0.09);
+  --site-accent: #f0743e;
+  --site-accent-fg: #0a0a0c;
+  --site-cta: #f1f1f0;
+  --site-cta-fg: #111113;
+
+  /* Aurora */
+  --site-ember-red: #b8322a;
+  --site-ember-orange: #d4673a;
+  --site-ember-amber: #c99a3c;
+  --site-ember-deep: #4a1410;
+
+  /* Gradient word in the headline */
+  --site-grad-from: #f8d3a3;
+  --site-grad-via: #f0935f;
+  --site-grad-to: #e5534b;
+
+  --site-font-display: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+  --site-font-body: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+  --site-font-mono: var(--nf-mono), ui-monospace, monospace;
+
+  --site-radius: 14px;
+  --site-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

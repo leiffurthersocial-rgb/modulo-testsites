@@ -101,6 +101,9 @@ importers:
       '@sites/byteloop':
         specifier: workspace:*
         version: link:../../sites/byteloop
+      '@sites/kilnlight':
+        specifier: workspace:*
+        version: link:../../sites/kilnlight
       '@tailwindcss/postcss':
         specifier: 'catalog:'
         version: 4.3.5
@@ -297,6 +300,43 @@ importers:
       motion:
         specifier: ^15.0.0
         version: 15.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+    devDependencies:
+      '@modulo/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.5(jiti@2.7.0)
+      next:
+        specifier: 'catalog:'
+        version: 16.5.0(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  sites/kilnlight:
+    dependencies:
+      '@modulo/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5

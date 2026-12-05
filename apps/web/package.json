@@ -17,6 +17,7 @@
     "@modulo/registry": "workspace:*",
     "@sites/aurum-atelier": "workspace:*",
     "@sites/byteloop": "workspace:*",
+    "@sites/kilnlight": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

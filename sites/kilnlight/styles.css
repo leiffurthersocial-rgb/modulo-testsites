@@ -1,0 +1,165 @@
+/*
+ * Kilnlight — the site's one and only Tailwind build.
+ * source(none) turns off automatic detection; we scan this package's src/ only,
+ * so classes used by the hub or other sites never end up in this bundle.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@import "./design/tokens.css";
+
+/*
+ * Drop Tailwind's default palette and font stacks: the site only gets its own tokens.
+ * Utilities point at the scoped --site-* variables (see tokens.css), which only resolve
+ * inside [data-site="kilnlight"].
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-surface: var(--site-surface);
+  --color-fg: var(--site-fg);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-fg: var(--site-accent-fg);
+  --color-surface-2: var(--site-surface-2);
+  --color-faint: var(--site-faint);
+  --color-cta: var(--site-cta);
+  --color-cta-fg: var(--site-cta-fg);
+  --color-ember-red: var(--site-ember-red);
+  --color-ember-orange: var(--site-ember-orange);
+  --color-ember-amber: var(--site-ember-amber);
+
+  --font-display: var(--site-font-display);
+  --font-body: var(--site-font-body);
+  --font-mono: var(--site-font-mono);
+
+  --radius-card: var(--site-radius);
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  [data-site="kilnlight"] {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-site="kilnlight"] :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="kilnlight"] *,
+    [data-site="kilnlight"] *::before,
+    [data-site="kilnlight"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Aurora: blurred radial blobs that drift slowly (transform only). Static under reduced motion. */
+  [data-site="kilnlight"] .aurora {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 120%;
+    pointer-events: none;
+    filter: blur(70px) saturate(120%);
+    opacity: 0.85;
+  }
+  [data-site="kilnlight"] .aurora > span {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+  }
+  [data-site="kilnlight"] .aurora .a1 {
+    left: -6%;
+    top: 22%;
+    width: 58%;
+    height: 34%;
+    background: radial-gradient(closest-side, var(--site-ember-red), transparent);
+    rotate: -28deg;
+    animation: kl-drift-1 26s var(--site-ease) infinite alternate;
+  }
+  [data-site="kilnlight"] .aurora .a2 {
+    left: 12%;
+    top: 4%;
+    width: 52%;
+    height: 30%;
+    background: radial-gradient(closest-side, var(--site-ember-orange), transparent);
+    rotate: -24deg;
+    animation: kl-drift-2 32s var(--site-ease) infinite alternate;
+  }
+  [data-site="kilnlight"] .aurora .a3 {
+    left: 46%;
+    top: -6%;
+    width: 46%;
+    height: 26%;
+    background: radial-gradient(closest-side, var(--site-ember-amber), transparent);
+    rotate: -18deg;
+    opacity: 0.7;
+    animation: kl-drift-3 38s var(--site-ease) infinite alternate;
+  }
+  [data-site="kilnlight"] .aurora .a4 {
+    right: -12%;
+    top: 46%;
+    width: 50%;
+    height: 34%;
+    background: radial-gradient(closest-side, var(--site-ember-deep), transparent);
+    rotate: -30deg;
+    animation: kl-drift-1 40s var(--site-ease) infinite alternate-reverse;
+  }
+  @keyframes kl-drift-1 {
+    to {
+      transform: translate3d(6%, -5%, 0) scale(1.08);
+    }
+  }
+  @keyframes kl-drift-2 {
+    to {
+      transform: translate3d(-5%, 6%, 0) scale(1.12);
+    }
+  }
+  @keyframes kl-drift-3 {
+    to {
+      transform: translate3d(-8%, 4%, 0) scale(0.94);
+    }
+  }
+
+  [data-site="kilnlight"] .text-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--site-grad-from),
+      var(--site-grad-via) 55%,
+      var(--site-grad-to)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  [data-site="kilnlight"] .glass {
+    background: rgb(18 18 21 / 0.62);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--site-line);
+  }
+
+  [data-site="kilnlight"] .btn-light {
+    background: linear-gradient(to bottom, #ffffff, var(--site-cta));
+    color: var(--site-cta-fg);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 6px 18px -6px rgb(0 0 0 / 0.6),
+      0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+}
