@@ -1,0 +1,11 @@
+# Sources — Fennick Lido
+
+Every external piece (code, image, font, icon, motion idea) gets a row. No row, no merge.
+
+| What                          | Source URL                                                                                                         | Author                   | License              | What changed                                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Josefin Sans (typeface)       | https://fontsource.org/fonts/josefin-sans (`@fontsource-variable/josefin-sans` 5.x)                                | Santiago Orozco          | OFL-1.1              | Latin subset, variable woff2                                                                                   |
+| Karla (typeface)              | https://fontsource.org/fonts/karla (`@fontsource-variable/karla` 5.x)                                              | Jonathan Pinhorn         | OFL-1.1              | Latin subset, variable woff2                                                                                   |
+| RippleDistortion (React Bits) | https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Animations/RippleDistortion/RippleDistortion.tsx | David Haz                | MIT + Commons Clause | Unchanged in `src/vendor/react-bits/`; its default external image is never used (we always pass our own `src`) |
+| OGL                           | https://github.com/oframe/ogl (`ogl` 1.x, npm)                                                                     | Nathan Gordon            | MIT                  | Dependency of RippleDistortion                                                                                 |
+| `assets/pool-floor.svg`       | —                                                                                                                  | Original (generated SVG) | Original             | —                                                                                                              |

@@ -1,0 +1,22 @@
+/*
+ * Fennick Lido tokens. Scoped to the site, never :root.
+ * From the pool: white tile, lane-line navy, the water's blue, depth-mark red, deckchair yellow.
+ */
+[data-site="fennick-lido"] {
+  --site-bg: #f3f8f8; /* tile white: ground */
+  --site-surface: #ffffff;
+  --site-water: #cdeef4; /* shallow water: highlight panels */
+  --site-fg: #102c45; /* lane-line navy: text (13.3:1) */
+  --site-muted: #4a6275; /* secondary text (6.0:1) */
+  --site-line: #cfdde2;
+  --site-accent: #0b5f99; /* pool blue: actions and links (6.3:1) */
+  --site-accent-fg: #ffffff;
+  --site-sun: #f6c445; /* deckchair yellow: open-now and highlights (navy on it 8.8:1) */
+  --site-red: #c8372d; /* depth-mark red: only for depth and closures (4.9:1) */
+
+  --site-font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
+  --site-font-body: var(--nf-text), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 14px;
+  --site-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
