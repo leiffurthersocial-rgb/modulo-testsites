@@ -107,6 +107,11 @@ Keep them, and keep them non-draft.
 Branch per site: `site/<slug>`. Conventional Commits (`feat(byteloop): pricing page`,
 `fix(hub): …`, `chore(registry): …`). One PR per site; the Vercel preview is the review link.
 
+## Element library
+
+`docs/elements.md` lists elements the owner has picked (backgrounds, buttons, effects). Check it
+when building or polishing a site, and suggest one where it fits.
+
 ## Workflows
 
 - `/new-site`: `.claude/commands/new-site.md`

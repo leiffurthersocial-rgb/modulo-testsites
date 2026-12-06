@@ -62,6 +62,8 @@ which one (or which mix). Log the choice.
 
 ## 5. Source components and motion
 
+First check `docs/elements.md`: the owner's own picks. Prefer those where they fit the brief.
+
 Allowed sources (check the license of **each** piece before using it):
 
 | Source                                | How                                                                                                                                                                                                                                                                                                                                                                                    | Notes                                                                                                                                                                                                  |
