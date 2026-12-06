@@ -28,6 +28,11 @@ which library, reduced-motion fallback), tech extras.
 If something important is missing (e.g. number of pages, the mood, a must-have feature), ask the user
 **at most 3 questions in one message**. Otherwise decide, and log the decision.
 
+Before any code, write the design plan in SITE.md as `docs/research/anti-slop-design.md` section 6
+describes: 4–6 named hex colors with roles, typefaces, an ASCII wireframe, three principles and the one
+bold move. Then review it against the default looks (sections 2–3 there), revise, and log what changed
+and why in a "Review against the defaults" table.
+
 Then update `site.config.ts`: name, tagline, industry, tags, stack, accent, languages, `pages[]`
 (use `status: "wip"` while building), credits, concept.
 

@@ -15,7 +15,9 @@ pnpm check:site $1
 ```
 
 Open every screenshot in `apps/web/test-results/screens/{desktop,mobile}/$1*.png`. Write a short list
-of visual issues before touching code.
+of visual issues before touching code. Go through the checklist in
+`docs/research/anti-slop-design.md` section 7 and list every tell you find; fix all of them unless the
+brief asked for it (then say so in SITE.md).
 
 ## 2. Responsive and layout
 

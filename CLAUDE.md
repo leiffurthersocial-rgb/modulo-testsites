@@ -99,13 +99,28 @@ In a cloud container with a preinstalled browser, set
 
 ## Proof sites
 
-`aurum-atelier` (dark serif) and `byteloop` (bright mono) are fixtures for `e2e/isolation.spec.ts`.
-Keep them, and keep them non-draft.
+`tarrow` (light, Archivo) and `kilnlight` (dark, Hanken Grotesk) are the fixtures for
+`e2e/isolation.spec.ts` (their bg color, font name and Kilnlight's "Pricing" nav link are hardcoded
+there). Keep them non-draft; if you change their tokens or fonts, update the test.
 
 ## Git
 
-Branch per site: `site/<slug>`. Conventional Commits (`feat(byteloop): pricing page`,
+Branch per site: `site/<slug>`. Conventional Commits (`feat(kilnlight): pricing page`,
 `fix(hub): …`, `chore(registry): …`). One PR per site; the Vercel preview is the review link.
+
+## Design: don't ship slop
+
+Read `docs/research/anti-slop-design.md` before designing or polishing a site. The short version:
+
+- Plan first in `SITE.md` (4–6 hex colors with roles, typefaces, an ASCII wireframe, the one bold
+  move), then check the plan against the default looks and change what you would pick for any page.
+- No purple/indigo gradients, no gradient or single-accented headline words, no Inter/Geist by reflex,
+  no pill badge over the h1, no identical icon-chip cards, no ALL-CAPS eyebrows or `A · B · C`
+  chrome, no decorative 01/02/03, no fade-up on every section.
+- The h1 names the category; the first screen has a hard fact; buttons are a verb + object.
+- No invented proof: no star ratings, review counts, user counts, testimonials or client logos.
+- One orchestrated motion moment. Spend boldness in one place. Screenshot, critique, fix.
+- When the user's brief asks for a look on that list, the brief wins.
 
 ## Element library
 

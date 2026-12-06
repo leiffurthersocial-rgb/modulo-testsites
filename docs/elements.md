@@ -188,3 +188,94 @@ import Grainient from "./Grainient";
 Notes: the parent needs a size and `position: relative`. In a site, load it with `next/dynamic`, keep
 a CSS gradient in the same colors behind it as the fallback, and consider `interactive={false}` on
 touch devices.
+
+## 4. TechText
+
+- **Kind:** canvas text effect: a headline drawn with technical construction marks (dashed
+  outlines, metric guides, labels, floating specks) that reveal around the cursor; letters can be
+  dragged and bounce back. Optional intro (`type`, `assemble`, `metrics`).
+- **Demo page:** https://reactbits.dev/text-animations/tech-text
+- **Source:** React Bits → TextAnimations → TechText ·
+  https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/TextAnimations/TechText/TechText.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/tech-text/TechText.tsx` (fetched 2026-12-06). Used in `tarrow` (hero tolerance figure).
+- **Dependencies:** none (React + 2D canvas). Client component.
+- **Reduced motion:** built in (no intro, no idle sweep, no click kick). The text still renders.
+- **Good for:** one hero word or a short name on an engineering, architecture, type or tooling
+  site. It is a single expressive moment: don't use it for body headings.
+- **Added:** 2026-12-06 (link only)
+
+Minimal usage:
+
+```tsx
+import TechText from "./TechText";
+
+<div style={{ width: "100%", height: "320px", position: "relative" }}>
+  <TechText text="Tolerance" fontFamily="var(--nf-display)" color="#1b1b18" accentColor="#c2410c" />
+</div>;
+```
+
+| Prop                              | Default                   | Notes                                                            |
+| --------------------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `text`                            | `"React Bits"`            | the word(s) to draw                                              |
+| `fontFamily` / `fontWeight`       | `""` / `600`              | pass the site's `var(--nf-*)` font                               |
+| `fontSize` / `letterSpacing`      | `150` / `-0.05`           | px / em                                                          |
+| `color` / `accentColor`           | `currentColor`            | text and construction-mark colors: map to tokens                 |
+| `align`                           | `"center"`                | `left` · `center` · `right`                                      |
+| `reveal`                          | `"letter"`                | `area` · `letter` · `off`: how marks show near the mouse         |
+| `reach` / `softness`              | `200` / `0.7`             | reveal radius and edge softness                                  |
+| `lineStyle`                       | `"dashed"`                | `dashed` or `solid`; also `dashLength`, `dashGap`, `strokeWidth` |
+| `specks`                          | `15`                      | number of floating specks                                        |
+| `labels` / `guides` / `selection` | `true` / `false` / `true` | metric labels, baseline guides, selection box                    |
+| `draggable` / `bounce`            | `true` / `0.4`            | letters can be dragged; spring back strength                     |
+| `sweep` / `speed`                 | `true` / `1`              | idle sweep when the mouse is away                                |
+| `clickKick`                       | `true`                    | click nudges letters                                             |
+| `intro` / `introDuration`         | `"none"` / `2`            | `none` · `type` · `assemble` · `metrics`; seconds                |
+
+Notes: the parent needs a size. Render the same word as a real, visually hidden `<h1>`/`<span>`
+for screen readers and SEO (the canvas has no text), and keep a static styled fallback for the
+server render so there is no layout shift.
+
+## 5. ParticleText
+
+- **Kind:** canvas text made of particles that gather into the word (intro `gather`, `rain`,
+  `spiral` or `scan`), drift slightly, move away from the pointer and burst on click.
+- **Demo page:** https://reactbits.dev/text-animations/particle-text
+- **Source:** React Bits → TextAnimations → ParticleText ·
+  https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/TextAnimations/ParticleText/ParticleText.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/particle-text/ParticleText.tsx` (fetched 2026-12-06)
+- **Dependencies:** none (React + 2D canvas). Client component.
+- **Reduced motion:** built in (no scatter, no stagger: the word appears in place).
+- **Good for:** a single short word in a hero or a closing section, on sites about sensing,
+  sound, light, data or anything granular. One per page at most.
+- **Added:** 2026-12-06 (link only)
+
+Minimal usage:
+
+```tsx
+import ParticleText from "./ParticleText";
+
+<div style={{ width: "100%", height: "280px" }}>
+  <ParticleText text="Signal" color="#e8e4da" highlightColor="#f0743e" intro="scan" />
+</div>;
+```
+
+| Prop                                     | Default                                     | Notes                                         |
+| ---------------------------------------- | ------------------------------------------- | --------------------------------------------- |
+| `text`                                   | `"React Bits"`                              | keep it short (one word is best)              |
+| `particleSize` / `density`               | `2` / `4`                                   | dot size; lower density = more particles      |
+| `shape`                                  | `"circle"`                                  | `circle` · `square` · `line`                  |
+| `color` / `highlightColor`               | `currentColor` / `#ff5a36`                  | map both to site tokens                       |
+| `highlightMode`                          | `"motion"`                                  | `motion` (moving dots light up) or `gradient` |
+| `intro`                                  | `"gather"`                                  | `gather` · `rain` · `spiral` · `scan`         |
+| `scatter` / `gatherDuration` / `stagger` | `180` / `1600` / `420`                      | start spread (px), ms, ms                     |
+| `trigger`                                | `"mount"`                                   | `mount` · `hover` · `click`                   |
+| `pointerRepel` / `repelRadius`           | `40` / `120`                                | how far dots move away from the pointer       |
+| `clickBurst` / `burstStrength`           | `true` / `1`                                | click scatters the dots                       |
+| `idleDrift`                              | `0.7`                                       | small idle movement                           |
+| `fontSize` / `fontWeight` / `fontFamily` | `clamp(3rem,12vw,8rem)` / `800` / `inherit` | text metrics                                  |
+| `glow`                                   | `true`                                      | soft glow on dots                             |
+
+Notes: like TechText, the canvas has no real text, so pair it with a visually hidden heading. Load
+with `next/dynamic` so it doesn't block LCP.
