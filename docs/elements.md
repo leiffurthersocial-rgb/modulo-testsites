@@ -140,3 +140,51 @@ import MaskedHeading from "./MaskedHeading";
 
 Notes: make sure the page still has exactly one `<h1>`; check the element the component renders and
 set its tag/props accordingly.
+
+---
+
+## 3. Grainient
+
+- **Kind:** animated WebGL gradient with film grain (linear or radial, silky flow, stirs with the
+  mouse, optional click swirl)
+- **Demo page:** https://reactbits.dev/backgrounds/grainient
+- **Source:** React Bits → Backgrounds → Grainient ·
+  https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Backgrounds/Grainient/Grainient.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/grainient/Grainient.tsx` (fetched 2026-12-06)
+- **Dependencies:** none (React + raw WebGL). Client component.
+- **Reduced motion:** built in (no intro, frozen gradient and grain, no stirring).
+- **Good for:** hero backgrounds, section dividers and cards that need soft color with texture;
+  pairs well with editorial or product sites. Colors come from the site's tokens.
+- **Added:** 2026-12-06 (link only; no snippet given)
+
+Minimal usage:
+
+```tsx
+import Grainient from "./Grainient";
+
+<div style={{ width: "100%", height: "600px", position: "relative" }}>
+  <Grainient colors={["#f8d3a3", "#f0743e", "#b8322a"]} />
+</div>;
+```
+
+| Prop                                    | Default            | Notes                                            |
+| --------------------------------------- | ------------------ | ------------------------------------------------ |
+| `colors`                                | built-in palette   | array of hex colors: map to site tokens          |
+| `type`                                  | `"linear"`         | `"linear"` or `"radial"`                         |
+| `angle`                                 | `55`               | gradient angle (linear)                          |
+| `bands`                                 | `1`                | number of color bands                            |
+| `speed` / `flow`                        | `1` / `0.8`        | animation speed / how much the colors flow       |
+| `scale` / `softness` / `silk`           | `1` / `1` / `0.35` | pattern size, edge softness, silky sheen         |
+| `grainAmount` / `grainSize`             | `0.08` / `1.2`     | film-grain strength and size                     |
+| `grainAnimated`                         | `true`             | grain flickers (24 fps)                          |
+| `contrast` / `saturation` / `variation` | `1` / `1` / `0`    | color tuning                                     |
+| `interactive` / `stir`                  | `true` / `1`       | the mouse stirs the colors, and how strongly     |
+| `clickSwirl`                            | `true`             | click makes a swirl                              |
+| `intro`                                 | `true`             | fade-in animation on load                        |
+| `lightMode`                             | `false`            | tuning for light backgrounds                     |
+| `dpr`                                   | device             | render resolution cap (lower it for performance) |
+
+Notes: the parent needs a size and `position: relative`. In a site, load it with `next/dynamic`, keep
+a CSS gradient in the same colors behind it as the fallback, and consider `interactive={false}` on
+touch devices.
