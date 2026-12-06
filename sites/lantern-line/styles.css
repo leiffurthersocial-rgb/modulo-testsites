@@ -1,0 +1,86 @@
+/*
+ * Lantern Line — the site's one and only Tailwind build.
+ * source(none) turns off automatic detection; we scan this package's src/ only,
+ * so classes used by the hub or other sites never end up in this bundle.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@import "./design/tokens.css";
+
+/*
+ * Drop Tailwind's default palette and font stacks: the site only gets its own tokens.
+ * Utilities point at the scoped --site-* variables (see tokens.css), which only resolve
+ * inside [data-site="lantern-line"].
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-surface: var(--site-surface);
+  --color-fg: var(--site-fg);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-fg: var(--site-accent-fg);
+  --color-board: var(--site-board);
+  --color-flap: var(--site-flap);
+  --color-board-text: var(--site-board-text);
+
+  --font-display: var(--site-font-display);
+  --font-body: var(--site-font-body);
+
+  --radius-card: var(--site-radius);
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  [data-site="lantern-line"] {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-site="lantern-line"] :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="lantern-line"] *,
+    [data-site="lantern-line"] *::before,
+    [data-site="lantern-line"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 78rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .t-display {
+    font-family: var(--site-font-display);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+  }
+  /* The vendored board sets a monospace stack; use the site's signage face instead. */
+  [data-site="lantern-line"] .split-flap-text {
+    font-family: var(--site-font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}

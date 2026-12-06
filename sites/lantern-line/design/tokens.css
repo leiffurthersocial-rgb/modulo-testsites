@@ -1,0 +1,22 @@
+/*
+ * Lantern Line tokens. Scoped to the site, never :root.
+ * Railway-carriage green, enamel-sign cream, signal amber; the board is its own near-black.
+ */
+[data-site="lantern-line"] {
+  --site-bg: #10291f; /* carriage green: ground */
+  --site-surface: #173a2d; /* lighter panel green */
+  --site-fg: #ece6d6; /* enamel cream: text (12.4:1) */
+  --site-muted: #a7b8ad; /* faded green-grey: secondary text (7.4:1) */
+  --site-line: rgb(236 230 214 / 0.16);
+  --site-accent: #f2b134; /* signal amber: actions, live status (8.2:1) */
+  --site-accent-fg: #10291f;
+  --site-board: #141513; /* departure board housing */
+  --site-flap: #1f201d; /* flap tiles */
+  --site-board-text: #f3ead2;
+
+  --site-font-display: var(--nf-board), ui-sans-serif, system-ui, sans-serif;
+  --site-font-body: var(--nf-text), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 6px;
+  --site-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
