@@ -36,7 +36,7 @@ export function ToleranceFigure({ figure, fontFamily }: Props) {
 
 const TechTextLazy = dynamic(
   async () => {
-    const { default: TechText } = await import("../components/tech-text");
+    const { default: TechText } = await import("../vendor/react-bits/TechText");
     return function Loaded({ figure, fontFamily }: Props) {
       return (
         <TechText

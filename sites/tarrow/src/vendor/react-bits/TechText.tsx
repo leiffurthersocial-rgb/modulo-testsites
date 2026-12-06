@@ -1,3 +1,5 @@
+// @ts-nocheck -- vendored React Bits source (TechText), unchanged so it can be diffed against
+// upstream. Typed at its props boundary; reviewed in docs/elements.md. License: MIT + Commons Clause.
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -539,7 +541,7 @@ const TechText = ({
         for (let i = 0; i < 4; i++) {
           const [x, y] = perimeterPoint(head - i * 6, w, h);
           const size = i === 0 ? 3 : 2;
-          ctx.globalAlpha = a * [0.95, 0.55, 0.32, 0.16][i]!;
+          ctx.globalAlpha = a * [0.95, 0.55, 0.32, 0.16][i];
           ctx.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size);
         }
       }
@@ -587,7 +589,7 @@ const TechText = ({
         [x2, y1],
         [x2, y2],
         [x1, y2],
-      ] as const) {
+      ]) {
         ctx.rect(Math.round(cx) - 2, Math.round(cy) - 2, 5, 5);
       }
       ctx.globalAlpha = 0.95 * a;
@@ -670,7 +672,7 @@ const TechText = ({
       const hit = new Uint8Array(cols * rows);
       for (let py = 0; py < h; py++) {
         for (let px = 0; px < w; px++) {
-          if (data[(py * w + px) * 4 + 3]! < 24) continue;
+          if (data[(py * w + px) * 4 + 3] < 24) continue;
           const cx = Math.floor((art.left + px / dpr - gx) / size);
           const cy = Math.floor((art.top + py / dpr - gy) / size);
           hit[cy * cols + cx] = 1;
@@ -846,9 +848,9 @@ const TechText = ({
       );
 
       for (let k = kicks.length - 1; k >= 0; k--) {
-        if (kicks[k]!.at > pulse) continue;
-        const glyph = glyphs[kicks[k]!.index];
-        if (glyph) glyph.velocity.y -= kicks[k]!.velocity;
+        if (kicks[k].at > pulse) continue;
+        const glyph = glyphs[kicks[k].index];
+        if (glyph) glyph.velocity.y -= kicks[k].velocity;
         kicks.splice(k, 1);
       }
 
@@ -904,7 +906,7 @@ const TechText = ({
             ? glyphAt(lens.x, lens.y)
             : -1;
       if (focus >= 0 && s.selection) {
-        const glyph = glyphs[focus]!;
+        const glyph = glyphs[focus];
         const bx1 = glyph.box.x1 + glyph.offset.x - 6;
         const by1 = glyph.box.y1 + glyph.offset.y - 6;
         const bx2 = glyph.box.x2 + glyph.offset.x + 6;
@@ -1056,8 +1058,8 @@ const TechText = ({
       press.index = index;
       if (s?.draggable && index >= 0) {
         dragging = index;
-        grab.x = pointer.x - glyphs[index]!.offset.x;
-        grab.y = pointer.y - glyphs[index]!.offset.y;
+        grab.x = pointer.x - glyphs[index].offset.x;
+        grab.y = pointer.y - glyphs[index].offset.y;
         container.setPointerCapture?.(e.pointerId);
       }
       wake();
@@ -1100,7 +1102,7 @@ const TechText = ({
     resizeObserver.observe(container);
     window.addEventListener("resize", resize, { passive: true });
     const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry!.isIntersecting;
+      visible = entry.isIntersecting;
       wake();
     });
     intersectionObserver.observe(container);

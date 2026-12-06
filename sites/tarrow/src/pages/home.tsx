@@ -4,6 +4,8 @@ import { QuoteForm } from "../components/quote-form";
 import { content } from "../content/site";
 import { archivoFamily } from "../fonts";
 import { href } from "../lib/routes";
+import { LensCellDrawing } from "../motion/lens-cell-drawing";
+import { PriceEstimator } from "../motion/price-estimator";
 import { ToleranceFigure } from "../motion/tolerance-figure";
 
 export const metadata = pageMetadata(
@@ -63,7 +65,7 @@ function Table({
 }
 
 export default function Home() {
-  const { hero, tolerance, parts, process, machines, prices, quote } = content;
+  const { hero, tolerance, parts, drawing, estimator, process, machines, prices, quote } = content;
   const home = href("/");
 
   return (
@@ -114,6 +116,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="drawing" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{drawing.title}</h2>
+              <p className="text-muted mt-4">{drawing.intro}</p>
+              <ul className="mt-6 space-y-3 text-[15px]">
+                {drawing.points.map((p) => (
+                  <li key={p} className="border-fg/80 border-l-2 pl-3">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <LensCellDrawing />
+          </div>
+        </div>
+      </section>
+
       <section id="process" className={section}>
         <div className={inner}>
           <h2 className="t-h2">{process.title}</h2>
@@ -160,6 +181,9 @@ export default function Home() {
             <div>
               <Table columns={prices.columns} rows={prices.rows} />
               <p className="mt-3 text-sm">{prices.setup}</p>
+              <h3 className="t-h3 mt-12">{estimator.title}</h3>
+              <p className="text-muted mt-2 mb-5">{estimator.intro}</p>
+              <PriceEstimator />
             </div>
           </div>
         </div>

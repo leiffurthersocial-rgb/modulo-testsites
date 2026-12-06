@@ -83,6 +83,34 @@ export const content = {
     ],
     setup: "Every new part has a one-off setup fee of €180 for programming and fixtures.",
   },
+  drawing: {
+    title: "What we need from a drawing",
+    intro:
+      "A drawing like this one gets a firm price the same day. Point at a feature to measure it.",
+    points: [
+      "Every diameter that has to fit something carries a tolerance or a fit, like Ø36 H7.",
+      "Threads are named in full: M42 × 0.5, not just M42.",
+      "Material and finish are in the title block.",
+      "Anything without a tolerance is made to ±0.1 mm.",
+    ],
+  },
+  estimator: {
+    title: "Price the lens cell",
+    intro:
+      "A rough price for the part on the drawing. Your own parts get a firm quote within one working day.",
+    materialLabel: "Material",
+    quantityLabel: "Quantity",
+    eachLabel: "Per part",
+    totalLabel: "Batch total",
+    setup: 180,
+    materials: [
+      { name: "Aluminium", perPart: 34 },
+      { name: "Stainless steel", perPart: 61 },
+      { name: "Titanium", perPart: 104 },
+      { name: "PEEK", perPart: 44 },
+    ],
+    note: "Includes the €180 setup fee, excludes VAT, anodising and shipping.",
+  },
   quote: {
     title: "Send a drawing",
     intro:

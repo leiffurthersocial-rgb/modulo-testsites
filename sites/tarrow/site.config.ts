@@ -26,6 +26,18 @@ export default defineSite({
       license: "MIT + Commons Clause",
       url: "https://reactbits.dev/text-animations/tech-text",
     },
+    {
+      what: "Crosshair (React Bits)",
+      author: "David Haz",
+      license: "MIT + Commons Clause",
+      url: "https://reactbits.dev/animations/crosshair",
+    },
+    {
+      what: "Counter (React Bits)",
+      author: "David Haz",
+      license: "MIT + Commons Clause",
+      url: "https://reactbits.dev/components/counter",
+    },
   ],
   concept:
     "Built from the anti-slop research: the page reads like a workshop's own paperwork (spec tables, a drawing title block, measured figures). The one bold move is the shop's tolerance drawn as a dimensioned figure you can move the pointer over.",
