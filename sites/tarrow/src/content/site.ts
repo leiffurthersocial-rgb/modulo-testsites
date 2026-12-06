@@ -86,13 +86,29 @@ export const content = {
   drawing: {
     title: "What we need from a drawing",
     intro:
-      "A drawing like this one gets a firm price the same day. Point at a feature to measure it.",
+      "This is the drawing for the lens cell being cut at the top of the page. A drawing like this gets a firm price the same day. Point at a feature to measure it.",
     points: [
       "Every diameter that has to fit something carries a tolerance or a fit, like Ø36 H7.",
       "Threads are named in full: M42 × 0.5, not just M42.",
       "Material and finish are in the title block.",
       "Anything without a tolerance is made to ±0.1 mm.",
     ],
+  },
+  report: {
+    title: "Measured, not promised",
+    intro:
+      "Every batch ships with the measured value of every toleranced dimension. This is the first-article report for a batch of 25 LC-40 lens cells, measured on the coordinate measuring machine at 20 °C.",
+    note: "Example report for the part on this page. The bar shows the tolerance band; the mark is where the part measured.",
+    columns: ["Feature", "Nominal", "Tolerance", "Measured", "Deviation"],
+    rows: [
+      { feature: "Outside diameter", nominal: 52, lo: -0.05, hi: 0.05, measured: 51.987 },
+      { feature: "Bore, Ø36 H7", nominal: 36, lo: 0, hi: 0.025, measured: 36.011 },
+      { feature: "Lens seat diameter", nominal: 40, lo: -0.02, hi: 0.02, measured: 40.006 },
+      { feature: "Lens seat depth", nominal: 3, lo: -0.02, hi: 0.02, measured: 2.994 },
+      { feature: "Overall height", nominal: 14, lo: -0.05, hi: 0.05, measured: 14.012 },
+      { feature: "Hole circle, 3 × M2", nominal: 48, lo: -0.05, hi: 0.05, measured: 48.018 },
+    ],
+    signed: "Measured by J. Okafor, 14 Oct 2026. Result: pass, 6 of 6 features in tolerance.",
   },
   estimator: {
     title: "Price the lens cell",

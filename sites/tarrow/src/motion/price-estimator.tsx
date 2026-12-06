@@ -62,13 +62,13 @@ export function PriceEstimator() {
       <dl className="border-line mt-6 grid grid-cols-2 gap-4 border-t pt-5">
         <div>
           <dt className="text-muted text-[15px]">{e.eachLabel}</dt>
-          <dd className="mt-1">
+          <dd className="relative mt-1 overflow-hidden">
             <Counter value={each} decimals={2} prefix="€" fontSize={40} fontWeight={650} tabular />
           </dd>
         </div>
         <div>
           <dt className="text-muted text-[15px]">{e.totalLabel}</dt>
-          <dd className="mt-1">
+          <dd className="relative mt-1 overflow-hidden">
             <Counter
               value={total}
               prefix="€"

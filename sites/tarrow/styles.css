@@ -27,6 +27,10 @@
   --color-accent: var(--site-accent);
   --color-accent-fg: var(--site-accent-fg);
   --color-brass: var(--site-brass);
+  --color-enclosure: var(--site-enclosure);
+  --color-enclosure-fg: var(--site-enclosure-fg);
+  --color-enclosure-muted: var(--site-enclosure-muted);
+  --color-enclosure-line: var(--site-enclosure-line);
 
   --font-display: var(--site-font-display);
   --font-body: var(--site-font-body);
@@ -103,5 +107,27 @@
     width: 100%;
     max-width: 76rem;
     padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+}
+
+/* Buttons on the machine readout: flat, like the soft keys on a controller. */
+@layer components {
+  .dro-btn {
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--site-enclosure-line);
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.04);
+    color: var(--site-enclosure-fg);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s var(--site-ease);
+  }
+  .dro-btn:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  [data-site="tarrow"] .dro-btn:focus-visible,
+  [data-site="tarrow"] .on-dark :focus-visible {
+    outline-color: var(--site-enclosure-fg);
   }
 }

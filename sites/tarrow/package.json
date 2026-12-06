@@ -18,7 +18,8 @@
   },
   "dependencies": {
     "@modulo/core": "workspace:*",
-    "tailwindcss": "catalog:"
+    "tailwindcss": "catalog:",
+    "three": "^0.181.2"
   },
   "peerDependencies": {
     "next": "catalog:",
@@ -30,6 +31,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/three": "^0.181.0",
     "eslint": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

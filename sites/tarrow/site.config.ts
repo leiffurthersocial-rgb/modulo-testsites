@@ -7,8 +7,8 @@ export default defineSite({
   industry: "Manufacturing",
   status: "wip",
   year: 2026,
-  tags: ["light", "industrial", "tables", "interactive type", "single page"],
-  stack: ["Next.js", "Tailwind CSS", "Canvas 2D"],
+  tags: ["light", "industrial", "3D", "three.js", "tables", "single page"],
+  stack: ["Next.js", "Tailwind CSS", "three.js", "Canvas 2D"],
   accent: "#1d3a9e",
   languages: ["en"],
   pages: [{ path: "/", title: "Home" }],
@@ -38,7 +38,19 @@ export default defineSite({
       license: "MIT + Commons Clause",
       url: "https://reactbits.dev/components/counter",
     },
+    {
+      what: "three.js",
+      author: "three.js authors",
+      license: "MIT",
+      url: "https://threejs.org/",
+    },
+    {
+      what: "Auto Service HDRI",
+      author: "Sergej Majboroda (Poly Haven)",
+      license: "CC0",
+      url: "https://polyhaven.com/a/auto_service",
+    },
   ],
   concept:
-    "Built from the anti-slop research: the page reads like a workshop's own paperwork (spec tables, a drawing title block, measured figures). The one bold move is the shop's tolerance drawn as a dimensioned figure you can move the pointer over.",
+    "The page reads like a workshop's own paperwork (spec tables, a drawing title block, an inspection report). The bold move is the hero: the lens cell from the drawing is machined live in three.js, op by op from a real toolpath, with chips flying and a machine readout beside it.",
 });

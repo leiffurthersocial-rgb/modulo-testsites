@@ -5,6 +5,8 @@ import { content } from "../content/site";
 import { archivoFamily } from "../fonts";
 import { href } from "../lib/routes";
 import { LensCellDrawing } from "../motion/lens-cell-drawing";
+import { MachiningHero } from "../motion/machining-hero";
+import { InspectionReport } from "../sections/inspection-report";
 import { PriceEstimator } from "../motion/price-estimator";
 import { ToleranceFigure } from "../motion/tolerance-figure";
 
@@ -65,31 +67,42 @@ function Table({
 }
 
 export default function Home() {
-  const { hero, tolerance, parts, drawing, estimator, process, machines, prices, quote } = content;
+  const { hero, tolerance, parts, drawing, report, estimator, process, machines, prices, quote } =
+    content;
   const home = href("/");
 
   return (
     <>
-      {/* Hero: what is sold, to whom, and three hard facts. Left-aligned, no centred stack. */}
-      <section className="wrap grid gap-10 pt-[clamp(3rem,8vw,6rem)] pb-12 lg:grid-cols-[1fr_17rem] lg:items-end lg:gap-16">
-        <div>
-          <h1 className="t-h1 max-w-[14ch]">{hero.title}</h1>
-          <p className="t-lead text-muted mt-6 max-w-[38rem]">{hero.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={`${home}#quote`}>{content.action}</ButtonLink>
-            <ButtonLink href={`${home}#prices`} variant="outline">
-              {hero.secondary}
-            </ButtonLink>
-          </div>
-        </div>
-        <dl className="border-fg/80 grid border-l pl-5 text-[15px]">
-          {hero.facts.map((f) => (
-            <div key={f.term} className="py-2">
-              <dt className="text-muted">{f.term}</dt>
-              <dd className="t-fig text-lg font-semibold">{f.value}</dd>
+      {/* Hero: the machine enclosure. The part is cut live from its program behind the copy. */}
+      <section className="bg-enclosure text-enclosure-fg on-dark relative isolate overflow-hidden bg-[radial-gradient(ellipse_70%_80%_at_72%_45%,#262d32,transparent_70%)]">
+        <div className="wrap flex flex-col gap-8 pt-[clamp(2.5rem,7vw,5.5rem)] pb-8 lg:min-h-[max(44rem,min(calc(100svh-4rem),58rem))] lg:pb-[clamp(2rem,5vw,4rem)]">
+          <div className="relative z-10 max-w-[33rem]">
+            <h1 className="t-h1">{hero.title}</h1>
+            <p className="t-lead text-enclosure-muted mt-6">{hero.lead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={`${home}#quote`} variant="light">
+                {content.action}
+              </ButtonLink>
+              <ButtonLink href={`${home}#prices`} variant="light-outline">
+                {hero.secondary}
+              </ButtonLink>
             </div>
-          ))}
-        </dl>
+            <dl className="border-enclosure-line mt-10 grid grid-cols-3 gap-4 border-t pt-5 text-[14px] max-sm:grid-cols-1 max-sm:gap-2">
+              {hero.facts.map((f) => (
+                <div key={f.term}>
+                  <dt className="text-enclosure-muted">{f.term}</dt>
+                  <dd className="t-fig mt-0.5 text-[15px] font-semibold">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <MachiningHero />
+        </div>
+        {/* Keeps the copy readable where the machine runs behind it. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[62%] bg-[linear-gradient(90deg,var(--site-enclosure)_30%,transparent)] max-lg:hidden"
+        />
       </section>
 
       {/* The one bold move: the tolerance as a dimensioned figure. */}
@@ -131,6 +144,21 @@ export default function Home() {
               </ul>
             </div>
             <LensCellDrawing />
+          </div>
+        </div>
+      </section>
+
+      <section id="report" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{report.title}</h2>
+              <p className="text-muted mt-4">{report.intro}</p>
+            </div>
+            <div>
+              <InspectionReport />
+              <p className="text-muted mt-3 text-sm">{report.note}</p>
+            </div>
           </div>
         </div>
       </section>

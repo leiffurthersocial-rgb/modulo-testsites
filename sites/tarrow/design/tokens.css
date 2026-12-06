@@ -13,6 +13,12 @@
   --site-accent-fg: #ffffff;
   --site-brass: #8a5d12; /* brass: construction marks only (4.8:1) */
 
+  /* The machine enclosure behind the hero: painted steel, lit from inside. */
+  --site-enclosure: #15191c;
+  --site-enclosure-fg: #e8eae7; /* 15.3:1 on enclosure */
+  --site-enclosure-muted: #9ba4ab; /* 7.0:1 */
+  --site-enclosure-line: #343b40;
+
   --site-font-display: var(--nf-archivo), ui-sans-serif, system-ui, sans-serif;
   --site-font-body: var(--nf-archivo), ui-sans-serif, system-ui, sans-serif;
 
