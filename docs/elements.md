@@ -19,12 +19,16 @@ Status: **saved** = code is in this repo · **usage only** = only the usage snip
 
 ## 1. SoftAurora
 
-- **Kind:** animated background (aurora bands, reacts to the mouse)
-- **Source:** most likely React Bits → Backgrounds → Soft Aurora (https://reactbits.dev). Confirm
-  and check its license and dependencies before use.
-- **Status:** usage only. Component code not saved yet (`./SoftAurora`).
+- **Kind:** animated WebGL background (soft aurora bands, follows the mouse)
+- **Source:** React Bits → Backgrounds → Soft Aurora ·
+  https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Backgrounds/SoftAurora/SoftAurora.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/soft-aurora/SoftAurora.tsx` (fetched 2026-12-06)
+- **Dependencies:** none (React + raw WebGL). Client component (`'use client'`).
+- **Reduced motion:** built in (skips the intro, slows to 35%, no click pulses).
 - **Good for:** dark or light hero backgrounds; a WebGL alternative to Kilnlight's CSS aurora.
-- **Added:** 2026-12-06
+- **Extra props not in the snippet:** `noiseFrequency`, `noiseAmplitude`, `octaveDecay`, `layerOffset`,
+  `colorSpeed`, `spectrum`, `tilt`, `clickPulse`, `intro`, `lightMode`, `opacity`, `className`, `style`.
 
 Usage as given:
 
@@ -58,5 +62,59 @@ import SoftAurora from "./SoftAurora";
 | `enableMouseInteraction` | `true`      | bands follow the cursor                |
 | `mouseInfluence`         | `0.25`      | strength of the mouse effect           |
 
-Notes: the parent needs a size and `position: relative`. Under reduced motion, set `speed` to 0 or
-render a static gradient in the same colors, and turn mouse interaction off on touch devices.
+Notes: the parent needs a size and `position: relative`. In a site, load it with `next/dynamic` and
+keep a CSS gradient in the same colors behind it as the server-rendered / no-WebGL fallback.
+
+---
+
+## 2. MaskedHeading
+
+- **Kind:** big heading whose letters are a window onto a video or image (parallax, spotlight, outline,
+  reveal animation)
+- **Source:** React Bits → Text Animations → Masked Heading ·
+  https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/TextAnimations/MaskedHeading/MaskedHeading.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/masked-heading/MaskedHeading.tsx` (fetched 2026-12-06)
+- **Dependencies:** `gsap` (add to the site's own `package.json`). Client component.
+- **Reduced motion:** built in (no reveal animation, video paused).
+- **Good for:** editorial / film / travel / fashion sites; a section title over footage.
+- **Media:** needs a video or image the site may legally use (stock with a license, or generated),
+  plus a poster image. Put large files in `apps/web/public/s/<slug>/` and log them in `sources.md`.
+- **Added:** 2026-12-06
+
+Usage as given:
+
+```tsx
+import MaskedHeading from "./MaskedHeading";
+
+<MaskedHeading
+  text="Shot on location"
+  mediaType="video"
+  src="/reel.mp4"
+  poster="/reel-poster.jpg"
+  fillScale={1.3}
+  parallax={34}
+  reveal="scale"
+  trigger="view"
+  spotlight
+  spotlightRadius={180}
+  outline
+/>;
+```
+
+| Prop              | Value given          | Notes                                                     |
+| ----------------- | -------------------- | --------------------------------------------------------- |
+| `text`            | `"Shot on location"` | the heading text (put it in `src/content/`)               |
+| `mediaType`       | `"video"`            | `"image"` or `"video"`                                    |
+| `src`             | `"/reel.mp4"`        | media shown through the letters; in a site: `/s/<slug>/…` |
+| `poster`          | `"/reel-poster.jpg"` | still frame before the video loads                        |
+| `fillScale`       | `1.3`                | zoom of the media inside the letters                      |
+| `parallax`        | `34`                 | parallax strength while scrolling                         |
+| `reveal`          | `"scale"`            | `rise` · `scale` · `blur` · `wipe` · `fade` · `none`      |
+| `trigger`         | `"view"`             | `view` (on scroll into view) · `mount` · `hover`          |
+| `spotlight`       | `true`               | cursor spotlight on the media                             |
+| `spotlightRadius` | `180`                | spotlight size in px                                      |
+| `outline`         | `true`               | outlined letters; also `outlineColor`, `outlineWidth`     |
+
+Notes: make sure the page still has exactly one `<h1>`; check the element the component renders and
+set its tag/props accordingly.
