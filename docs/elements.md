@@ -20,6 +20,7 @@ Status: **saved** = code is in this repo · **usage only** = only the usage snip
 ## 1. SoftAurora
 
 - **Kind:** animated WebGL background (soft aurora bands, follows the mouse)
+- **Demo page:** https://reactbits.dev/backgrounds/soft-aurora
 - **Source:** React Bits → Backgrounds → Soft Aurora ·
   https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Backgrounds/SoftAurora/SoftAurora.tsx
 - **License:** MIT + Commons Clause
@@ -71,6 +72,7 @@ keep a CSS gradient in the same colors behind it as the server-rendered / no-Web
 
 - **Kind:** big heading whose letters are a window onto a video or image (parallax, spotlight, outline,
   reveal animation)
+- **Demo page:** https://reactbits.dev/text-animations/masked-heading
 - **Source:** React Bits → Text Animations → Masked Heading ·
   https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/TextAnimations/MaskedHeading/MaskedHeading.tsx
 - **License:** MIT + Commons Clause
