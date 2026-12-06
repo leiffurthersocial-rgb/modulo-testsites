@@ -23,16 +23,12 @@ Dependencies: "none" means React only. `ogl` / `three` are WebGL; load those wit
 
 ## Used so far
 
-| Component        | Site              | Why it fits                                                   |
-| ---------------- | ----------------- | ------------------------------------------------------------- |
-| TechText         | tarrow            | the tolerance drawn with dimension lines                      |
-| Crosshair        | tarrow            | cursor with live coordinates over the part drawings           |
-| Counter          | tarrow, kilnlight | odometer digits for a price estimate and live energy readings |
-| Grainient        | kilnlight         | ember-coloured hero light (the brief's aurora)                |
-| SloshGauge       | kilnlight         | battery charge as liquid that tilts and settles               |
-| SplitFlapText    | lantern-line      | the station departure board is the hero                       |
-| TearTicket       | lantern-line      | the booking confirmation is a ticket you tear                 |
-| RippleDistortion | fennick-lido      | pointer ripples over the painted pool floor                   |
+| Component | Site      | Why it fits                                         |
+| --------- | --------- | --------------------------------------------------- |
+| TechText  | tarrow    | the tolerance drawn with dimension lines            |
+| Crosshair | tarrow    | cursor with live coordinates over the part drawings |
+| Counter   | tarrow    | odometer digits for a price estimate                |
+| Grainient | kilnlight | ember-coloured hero light (the brief's aurora)      |
 
 ## Text Animations
 

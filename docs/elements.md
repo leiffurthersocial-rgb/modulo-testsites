@@ -304,7 +304,7 @@ Cycles through `words`, or shows one `text`.
 - **Dependencies:** none. Client component; injects its own small stylesheet.
 - **Reduced motion:** built in (tiles switch without flipping).
 - **Good for:** timetables, scoreboards, anything that is a board in real life. Not for headlines.
-- **Used in:** lantern-line (the hero departure board)
+- **Used in:** none yet (tried on a night-train demo, since removed)
 
 | Prop                                                          | Notes                                                         |
 | ------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -327,7 +327,7 @@ A paper ticket with a perforated stub you can drag to tear off; tilts toward the
 - **Dependencies:** `motion` (12.x). Load with `next/dynamic`.
 - **Reduced motion:** built in (`useReducedMotion` from motion: no tilt, no spring).
 - **Good for:** a confirmation after a mock booking (trains, events, cinemas). Once per page.
-- **Used in:** lantern-line (appears after the booking form's `mockSubmit`)
+- **Used in:** none yet (tried on a night-train demo, since removed)
 
 Key props: `children` (ticket body), `stub` (stub content), `width` / `height` / `stubSize`,
 `background` / `stubBackground` / `color`, `holes` / `notch` / `roughness`, `tilt` / `rotate`,
@@ -346,7 +346,7 @@ A WebGL image that ripples under the pointer like water, with optional colour di
 - **Reduced motion:** built in (no pointer waves).
 - **Good for:** water, glass, heat haze: when the picture is of something that really ripples.
   Always pass your own `src` (its default is an external image).
-- **Used in:** fennick-lido (the pool floor seen through the water)
+- **Used in:** none yet (tried on a lido demo, since removed)
 
 Key props: `src`, `brushSize`, `strength`, `swirl`, `rings`, `spread`, `fade`, `dispersion`, `glint`,
 `tint` / `tintAmount`, `grayscale` (default true: set `false` for colour), `trigger`, `quality`.
@@ -363,7 +363,7 @@ page scrolls. Can be interactive (drag to set).
 - **Dependencies:** none (canvas). Client component.
 - **Reduced motion:** built in (no tilt, critically damped: the level moves without sloshing).
 - **Good for:** a level of something: battery, tank, water, budget used.
-- **Used in:** kilnlight (battery in "A day on one battery")
+- **Used in:** none yet (tried on kilnlight's day explorer, replaced by a scroll-driven scene)
 
 Key props: `value` (0–100), `interactive` / `onChange`, `showValue`, `liquidColor` / `glassColor`,
 `width` / `height` / `radius`, `ticks`, `viscosity`, `tilt`, `splash`, `unit`, `ariaLabel`.
@@ -380,7 +380,7 @@ Rolling odometer digits: each digit rolls to its new value, with optional motion
 - **Reduced motion:** built in (digits change without rolling).
 - **Good for:** a number the visitor changes (a price estimate, a slider readout). Not for
   "count up on scroll" stats: those are a slop tell.
-- **Used in:** kilnlight (day explorer readouts), tarrow (price estimator)
+- **Used in:** tarrow (price estimator)
 
 Key props: `value`, `decimals` / `minDigits` / `locale` / `format`, `prefix` / `suffix`, `duration`,
 `stagger`, `motionBlur`, `intro`, `fontSize` / `fontWeight` / `textColor`, `tabular`.
