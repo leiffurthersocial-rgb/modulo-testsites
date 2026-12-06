@@ -47,7 +47,13 @@ export const base = defineConfig([
   ]),
 ]);
 
+/**
+ * Vendored third-party components (React Bits) are kept byte-for-byte as upstream ships them, so
+ * they can be diffed and updated. They are reviewed by hand (docs/elements.md), not linted.
+ */
+const vendor = globalIgnores(["**/src/vendor/**"]);
+
 /** For site packages and the hub: base + isolation rules. */
-export const site = defineConfig([...base, isolation]);
+export const site = defineConfig([...base, isolation, vendor]);
 
 export default base;

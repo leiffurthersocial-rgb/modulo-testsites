@@ -31,8 +31,12 @@ const hits = [];
 const walk = (dir) => {
   for (const e of readdirSync(dir)) {
     const p = path.join(dir, e);
-    if (statSync(p).isDirectory()) walk(p);
-    else if (/\.(tsx?|jsx?|mdx)$/.test(e)) {
+    // Vendored third-party source (src/vendor) is kept unchanged; its default-palette classes
+    // simply render nothing, which is what we want.
+    if (statSync(p).isDirectory()) {
+      if (e !== "vendor") walk(p);
+      continue;
+    } else if (/\.(tsx?|jsx?|mdx)$/.test(e)) {
       readFileSync(p, "utf8")
         .split("\n")
         .forEach((line, i) => {

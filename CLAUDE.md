@@ -125,7 +125,10 @@ Read `docs/research/anti-slop-design.md` before designing or polishing a site. T
 ## Element library
 
 `docs/elements.md` lists elements the owner has picked (backgrounds, buttons, effects). Check it
-when building or polishing a site, and suggest one where it fits.
+when building or polishing a site, and suggest one where it fits. The whole React Bits catalog is in
+`docs/research/react-bits-catalog.md`: pick by subject (a board for trains, water for a pool), not by
+what looks impressive. Vendored React Bits code goes unchanged in `sites/<slug>/src/vendor/react-bits/`
+with the `@ts-nocheck` header described in `docs/elements.md`; lint, Prettier and check-tokens skip it.
 
 ## Workflows
 

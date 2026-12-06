@@ -7,3 +7,6 @@ apps/web/public
 playwright-report
 test-results
 *.woff2
+
+# Vendored third-party source, kept as upstream ships it
+**/src/vendor/**

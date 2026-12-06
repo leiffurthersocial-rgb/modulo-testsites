@@ -27,11 +27,21 @@ resold.
 
 1. Copy the saved code from `docs/elements/<name>/` (never reconstruct it from memory; if it isn't
    saved, fetch it as above or ask the owner to paste it).
-2. Put it in `sites/<slug>/src/motion/` (animated/WebGL) or `src/components/`, as TypeScript.
-3. Re-theme it with the site's tokens; add its dependencies to the site's own `package.json`.
-4. Load heavy ones (WebGL, canvas) with `next/dynamic` from a client component, add a
-   `prefers-reduced-motion` fallback (static frame or CSS gradient), and keep SSR markup readable.
+2. Put it **unchanged** in `sites/<slug>/src/vendor/react-bits/<Name>.tsx` with this header, so it
+   can be diffed against upstream later:
+   ```ts
+   // @ts-nocheck -- vendored React Bits source (<Name>), unchanged so it can be diffed against
+   // upstream. Typed at its props boundary; reviewed in docs/elements.md. License: MIT + Commons Clause.
+   ```
+   ESLint, Prettier and `check-tokens` skip `src/vendor/`. Theme it through props from a wrapper in
+   `src/motion/`, not by editing it.
+3. Add its dependencies (`ogl`, `motion`, …) to the site's own `package.json`.
+4. Load heavy ones (WebGL, canvas) with `next/dynamic` (`ssr: false`) from a client component, with
+   a static fallback underneath (same size, so no layout shift), and check reduced motion.
 5. Log it in `design/sources.md` and `credits[]` (URL, author, license, what changed).
+
+The full React Bits catalog, grouped and with dependencies, is in
+`docs/research/react-bits-catalog.md`.
 
 Status: **saved** = code is in this repo · **usage only** = only the usage snippet is saved.
 
@@ -279,3 +289,116 @@ import ParticleText from "./ParticleText";
 
 Notes: like TechText, the canvas has no real text, so pair it with a visually hidden heading. Load
 with `next/dynamic` so it doesn't block LCP.
+
+---
+
+## 6. SplitFlapText
+
+A departure-board text: each character is a tile that flips through letters until it lands.
+Cycles through `words`, or shows one `text`.
+
+- **Demo page:** https://reactbits.dev/text-animations/split-flap-text
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/TextAnimations/SplitFlapText/SplitFlapText.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/split-flap-text/SplitFlapText.tsx` (fetched 2026-12-06)
+- **Dependencies:** none. Client component; injects its own small stylesheet.
+- **Reduced motion:** built in (tiles switch without flipping).
+- **Good for:** timetables, scoreboards, anything that is a board in real life. Not for headlines.
+- **Used in:** lantern-line (the hero departure board)
+
+| Prop                                                          | Notes                                                         |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `text` / `words`                                              | one string, or a list to cycle through                        |
+| `padTo` / `align`                                             | fixed tile count so columns line up                           |
+| `charset`                                                     | `alphanumeric` · `numeric` · …: what a tile flips through     |
+| `flipDuration` / `stagger`                                    | **seconds** (`0.12`, `0.045`), not ms: `45` means 45 s a tile |
+| `flipsPerChar` / `cycleDelay`                                 | flips before landing; ms between words                        |
+| `loop` / `intro`                                              | `intro` starts from blank tiles                               |
+| `tileColor` / `textColor` / `fontSize` / `gap` / `tileRadius` | map to site tokens; `fontSize` takes `clamp()`                |
+
+## 7. TearTicket
+
+A paper ticket with a perforated stub you can drag to tear off; tilts toward the pointer.
+
+- **Demo page:** https://reactbits.dev/micro/tear-ticket
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Micro/TearTicket/TearTicket.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/tear-ticket/TearTicket.tsx` (fetched 2026-12-06)
+- **Dependencies:** `motion` (12.x). Load with `next/dynamic`.
+- **Reduced motion:** built in (`useReducedMotion` from motion: no tilt, no spring).
+- **Good for:** a confirmation after a mock booking (trains, events, cinemas). Once per page.
+- **Used in:** lantern-line (appears after the booking form's `mockSubmit`)
+
+Key props: `children` (ticket body), `stub` (stub content), `width` / `height` / `stubSize`,
+`background` / `stubBackground` / `color`, `holes` / `notch` / `roughness`, `tilt` / `rotate`,
+`onTear`, `ariaLabel`.
+
+## 8. RippleDistortion
+
+A WebGL image that ripples under the pointer like water, with optional colour dispersion and glints.
+
+- **Demo page:** https://reactbits.dev/animations/ripple-distortion
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Animations/RippleDistortion/RippleDistortion.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/ripple-distortion/RippleDistortion.tsx` (fetched 2026-12-06)
+- **Dependencies:** `ogl` (1.x). Load with `next/dynamic` (`ssr: false`) over a static `next/image`
+  of the same picture.
+- **Reduced motion:** built in (no pointer waves).
+- **Good for:** water, glass, heat haze: when the picture is of something that really ripples.
+  Always pass your own `src` (its default is an external image).
+- **Used in:** fennick-lido (the pool floor seen through the water)
+
+Key props: `src`, `brushSize`, `strength`, `swirl`, `rings`, `spread`, `fade`, `dispersion`, `glint`,
+`tint` / `tintAmount`, `grayscale` (default true: set `false` for colour), `trigger`, `quality`.
+
+## 9. SloshGauge
+
+A glass tank whose liquid level shows a value; the liquid sloshes when the value changes or the
+page scrolls. Can be interactive (drag to set).
+
+- **Demo page:** https://reactbits.dev/micro/slosh-gauge
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Micro/SloshGauge/SloshGauge.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/slosh-gauge/SloshGauge.tsx` (fetched 2026-12-06)
+- **Dependencies:** none (canvas). Client component.
+- **Reduced motion:** built in (no tilt, critically damped: the level moves without sloshing).
+- **Good for:** a level of something: battery, tank, water, budget used.
+- **Used in:** kilnlight (battery in "A day on one battery")
+
+Key props: `value` (0–100), `interactive` / `onChange`, `showValue`, `liquidColor` / `glassColor`,
+`width` / `height` / `radius`, `ticks`, `viscosity`, `tilt`, `splash`, `unit`, `ariaLabel`.
+
+## 10. Counter
+
+Rolling odometer digits: each digit rolls to its new value, with optional motion blur.
+
+- **Demo page:** https://reactbits.dev/components/counter
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Components/Counter/Counter.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/counter/Counter.tsx` (fetched 2026-12-06)
+- **Dependencies:** none. Client component.
+- **Reduced motion:** built in (digits change without rolling).
+- **Good for:** a number the visitor changes (a price estimate, a slider readout). Not for
+  "count up on scroll" stats: those are a slop tell.
+- **Used in:** kilnlight (day explorer readouts), tarrow (price estimator)
+
+Key props: `value`, `decimals` / `minDigits` / `locale` / `format`, `prefix` / `suffix`, `duration`,
+`stagger`, `motionBlur`, `intro`, `fontSize` / `fontWeight` / `textColor`, `tabular`.
+
+## 11. Crosshair
+
+Full-width crosshair lines that follow the pointer inside a container, with coordinates, and can
+lock onto marked targets.
+
+- **Demo page:** https://reactbits.dev/animations/crosshair
+- **Source:** https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Animations/Crosshair/Crosshair.tsx
+- **License:** MIT + Commons Clause
+- **Status:** saved → `docs/elements/crosshair/Crosshair.tsx` (fetched 2026-12-06)
+- **Dependencies:** none. Client component.
+- **Reduced motion:** built in (no easing; lines jump to the pointer).
+- **Good for:** drawings, maps, charts: anything you would measure. Keep it inside one figure.
+- **Used in:** tarrow (the lens-cell drawing)
+
+Key props: `containerRef` (required to scope it), `color`, `lineStyle` (`solid` · `dashed`),
+`thickness` / `opacity` / `gap` / `fade`, `smoothing`, `showCoordinates`, `targetSelector` +
+`targetEffect` (`lock` snaps to `[data-…]` targets), `hideCursor`, `clickPulse`.
