@@ -103,25 +103,27 @@ All companies are fictional. Each site shows a "Fictional demo — Modulo: Tests
 `noindex` (metadata + `X-Robots-Tag` + robots.txt); forms use `mockSubmit()` and send nothing;
 no real payments or logins; every external asset is logged in `sites/<slug>/design/sources.md`.
 
-## Deploying on Vercel (one-time setup)
+## Deploying on Vercel
 
-1. **Import** the GitHub repo in Vercel → _Add New… → Project_.
-2. **Root Directory**: `apps/web`. Leave _Include files outside the root directory in the Build Step_
-   enabled (the app imports `sites/*` and `packages/*`).
-3. **Framework preset**: Next.js. **Install / Build / Output** commands: leave the defaults. Vercel
-   detects pnpm from `pnpm-lock.yaml` + `packageManager` and installs the whole workspace from the
-   repo root; `next build` compiles the workspace packages itself (they ship TypeScript source).
-4. **Node.js version** (_Settings → Build and Deployment_): 22.x.
-5. **Environment variables** (_Settings → Environment Variables_):
-   - `SITE_URL` = your production URL (e.g. `https://testsites.example.com`), Production only.
-     Used for absolute URLs in metadata.
-   - `VERCEL_ENV` is set by Vercel automatically: it hides drafts on production.
-   - Optional: `SITES_ROOT_DOMAIN` = `example.com` to serve `<slug>.example.com` (also add the wildcard
-     domain `*.example.com` under _Domains_; needs a domain on Vercel nameservers).
-6. **Git**: production branch `main`. Every PR gets a preview deployment; that's the review link.
-7. Optional, _Settings → Git → Ignored Build Step_: `npx turbo-ignore --fallback=HEAD^1` to skip
-   deploys for docs-only commits.
-8. **Domain**: add it under _Settings → Domains_.
+The repo is set up for a zero-config import: `vercel.json` at the root tells Vercel how to install,
+build and where the Next.js output is.
+
+1. Vercel → **Add New… → Project** → import this GitHub repo.
+2. Don't change anything (leave **Root Directory** at the repo root) → **Deploy**.
+
+That's it. `main` deploys to production; every PR gets a preview URL. Drafts are hidden on production
+and visible on previews (Vercel sets `VERCEL_ENV`). The production URL for metadata comes from
+Vercel's `VERCEL_PROJECT_PRODUCTION_URL` automatically.
+
+Optional:
+
+- `SITE_URL` env var to force a different canonical URL (e.g. a custom domain).
+- A custom domain under _Settings → Domains_.
+- Subdomain per site: set `SITES_ROOT_DOMAIN=example.com` and add the wildcard domain `*.example.com`
+  (needs the domain on Vercel nameservers). Then `<slug>.example.com` serves `/s/<slug>`.
+
+If Vercel's importer suggests `apps/web` as Root Directory, that works too (it was tested both ways),
+but then the root `vercel.json` is ignored and Vercel's defaults apply.
 
 ## CI
 

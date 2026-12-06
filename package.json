@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=22.12"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "turbo run dev --filter=web",
@@ -24,6 +24,7 @@
     "@modulo/config": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
+    "next": "catalog:",
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "catalog:",
     "tsx": "catalog:",

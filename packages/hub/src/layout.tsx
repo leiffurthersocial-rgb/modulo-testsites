@@ -4,8 +4,15 @@ import type { ReactNode } from "react";
 import { fontVariables } from "./fonts";
 import { SiteIndexHeader } from "./components/header";
 
+// SITE_URL overrides; on Vercel the production URL is provided automatically.
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Modulo: Testsites", template: "%s — Modulo: Testsites" },
   description: "A portfolio of fully custom websites for fictional companies.",
   robots: process.env.VERCEL_ENV === "production" ? undefined : { index: false, follow: false },
