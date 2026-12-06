@@ -3,70 +3,6 @@ import type { RegistryEntry } from "./index";
 
 export const generatedSites: RegistryEntry[] = [
   {
-    "name": "Fennick Lido",
-    "slug": "fennick-lido",
-    "tagline": "A heated 50-metre outdoor pool in a park, open every day of the year.",
-    "industry": "Leisure",
-    "status": "wip",
-    "year": 2026,
-    "tags": [
-      "light",
-      "leisure",
-      "webgl",
-      "timetable",
-      "single page"
-    ],
-    "stack": [
-      "Next.js",
-      "Tailwind CSS",
-      "WebGL (ogl)"
-    ],
-    "accent": "#0b5f99",
-    "languages": [
-      "en"
-    ],
-    "pages": [
-      {
-        "path": "/",
-        "title": "Home"
-      }
-    ],
-    "thumbnail": "/thumbs/fennick-lido-desktop.jpg",
-    "credits": [
-      {
-        "what": "Josefin Sans (typeface)",
-        "author": "Santiago Orozco",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/josefin-sans"
-      },
-      {
-        "what": "Karla (typeface)",
-        "author": "Jonathan Pinhorn",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/karla"
-      },
-      {
-        "what": "RippleDistortion (React Bits)",
-        "author": "David Haz",
-        "license": "MIT + Commons Clause",
-        "url": "https://reactbits.dev/animations/ripple-distortion"
-      },
-      {
-        "what": "OGL (WebGL library)",
-        "author": "Nathan Gordon",
-        "license": "MIT",
-        "url": "https://github.com/oframe/ogl"
-      },
-      {
-        "what": "Pool floor drawing",
-        "author": "Original for this demo",
-        "license": "Original"
-      }
-    ],
-    "concept": "An outdoor pool whose hero is the pool floor seen through water: tiles, lane lines and depth marks ripple under the pointer. The lane timetable is drawn like the pool from above.",
-    "hasThumbnail": true
-  },
-  {
     "name": "Kilnlight",
     "slug": "kilnlight",
     "tagline": "The home battery that keeps your sunshine for tonight.",
@@ -76,13 +12,15 @@ export const generatedSites: RegistryEntry[] = [
     "tags": [
       "dark",
       "aurora",
-      "gradient",
+      "scroll-driven",
+      "canvas",
       "product"
     ],
     "stack": [
       "Next.js",
       "Tailwind CSS",
-      "CSS animation"
+      "Canvas 2D",
+      "WebGL (Grainient)"
     ],
     "accent": "#f0743e",
     "languages": [
@@ -107,7 +45,7 @@ export const generatedSites: RegistryEntry[] = [
         "url": "https://fontsource.org/fonts/hanken-grotesk"
       },
       {
-        "what": "Icons, logo, aurora",
+        "what": "Icons, logo, aurora, day scene",
         "author": "Original for this demo",
         "license": "Original"
       },
@@ -116,43 +54,31 @@ export const generatedSites: RegistryEntry[] = [
         "author": "David Haz",
         "license": "MIT + Commons Clause",
         "url": "https://reactbits.dev/backgrounds/grainient"
-      },
-      {
-        "what": "SloshGauge (React Bits)",
-        "author": "David Haz",
-        "license": "MIT + Commons Clause",
-        "url": "https://reactbits.dev/micro/slosh-gauge"
-      },
-      {
-        "what": "Counter (React Bits)",
-        "author": "David Haz",
-        "license": "MIT + Commons Clause",
-        "url": "https://reactbits.dev/components/counter"
       }
     ],
-    "concept": "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, and the app itself as the hero image. Reworked against the anti-slop research: no gradient word, no invented ratings or testimonials, no icon-chip cards, plain copy with prices on the first screen.",
+    "concept": "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, and the app itself as the hero image. Reworked against the anti-slop research: no gradient word, no invented ratings or testimonials, no icon-chip cards, plain copy with prices on the first screen. The bold move is a scroll-driven day: a sticky scene of the house whose sky, sun, panels, battery and every flow of energy are drawn from a 15-minute simulation as you scroll through 24 hours.",
     "hasThumbnail": true
   },
   {
-    "name": "Lantern Line",
-    "slug": "lantern-line",
-    "tagline": "Overnight sleeper trains from Hamburg to five European cities.",
-    "industry": "Travel",
+    "name": "Ostrel Glass Foundry",
+    "slug": "ostrel",
+    "tagline": "A small foundry casting glass floor tiles and pavement lights that let daylight into the room below.",
+    "industry": "Building materials",
     "status": "wip",
     "year": 2026,
     "tags": [
       "dark",
-      "travel",
-      "split-flap",
-      "booking",
+      "WebGL",
+      "shader",
+      "configurator",
       "single page"
     ],
     "stack": [
       "Next.js",
       "Tailwind CSS",
-      "Motion"
+      "WebGL (original shader)"
     ],
-    "accent": "#f2b134",
+    "accent": "#bfe6de",
     "languages": [
       "en"
     ],
@@ -162,34 +88,28 @@ export const generatedSites: RegistryEntry[] = [
         "title": "Home"
       }
     ],
-    "thumbnail": "/thumbs/lantern-line-desktop.jpg",
+    "thumbnail": "/thumbs/ostrel-desktop.jpg",
     "credits": [
       {
-        "what": "Big Shoulders Display (typeface)",
-        "author": "Patric King",
+        "what": "Bodoni Moda (typeface)",
+        "author": "Owen Earl (indestructible type*)",
         "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/big-shoulders-display"
+        "url": "https://fontsource.org/fonts/bodoni-moda"
       },
       {
-        "what": "Atkinson Hyperlegible Next (typeface)",
-        "author": "Braille Institute",
+        "what": "Schibsted Grotesk (typeface)",
+        "author": "Schibsted, Bakken & Bæck",
         "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/atkinson-hyperlegible-next"
+        "url": "https://fontsource.org/fonts/schibsted-grotesk"
       },
       {
-        "what": "SplitFlapText and TearTicket (React Bits)",
-        "author": "David Haz",
-        "license": "MIT + Commons Clause",
-        "url": "https://reactbits.dev"
-      },
-      {
-        "what": "Motion (animation library)",
-        "author": "Motion",
-        "license": "MIT",
-        "url": "https://motion.dev"
+        "what": "Glass floor shader (original; idea from Spectral Tiles by React Bits Pro, no code used)",
+        "author": "Modulo",
+        "license": "Original work",
+        "url": "https://pro.reactbits.dev/docs/components/spectral-tiles"
       }
     ],
-    "concept": "A night-train operator whose hero is the station departure board itself: tonight's five trains clack into place on split flaps. Booking ends with a paper ticket you tear the stub off.",
+    "concept": "The product is the hero: a live floor of cast glass tiles set on the diagonal, lit from below by drifting lamps, rendered by an original WebGL shader. Picking a colour or finish recasts the floor and preselects the sample order; the rest of the page is the foundry's paperwork (load table, annealing curve) in Bodoni and a plain grotesk.",
     "hasThumbnail": true
   },
   {
@@ -202,13 +122,15 @@ export const generatedSites: RegistryEntry[] = [
     "tags": [
       "light",
       "industrial",
+      "3D",
+      "three.js",
       "tables",
-      "interactive type",
       "single page"
     ],
     "stack": [
       "Next.js",
       "Tailwind CSS",
+      "three.js",
       "Canvas 2D"
     ],
     "accent": "#1d3a9e",
@@ -246,9 +168,21 @@ export const generatedSites: RegistryEntry[] = [
         "author": "David Haz",
         "license": "MIT + Commons Clause",
         "url": "https://reactbits.dev/components/counter"
+      },
+      {
+        "what": "three.js",
+        "author": "three.js authors",
+        "license": "MIT",
+        "url": "https://threejs.org/"
+      },
+      {
+        "what": "Auto Service HDRI",
+        "author": "Sergej Majboroda (Poly Haven)",
+        "license": "CC0",
+        "url": "https://polyhaven.com/a/auto_service"
       }
     ],
-    "concept": "Built from the anti-slop research: the page reads like a workshop's own paperwork (spec tables, a drawing title block, measured figures). The one bold move is the shop's tolerance drawn as a dimensioned figure you can move the pointer over.",
+    "concept": "The page reads like a workshop's own paperwork (spec tables, a drawing title block, an inspection report). The bold move is the hero: the lens cell from the drawing is machined live in three.js, op by op from a real toolpath, with chips flying and a machine readout beside it.",
     "hasThumbnail": true
   }
 ];
