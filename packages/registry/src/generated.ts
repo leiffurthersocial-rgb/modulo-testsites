@@ -3,115 +3,6 @@ import type { RegistryEntry } from "./index";
 
 export const generatedSites: RegistryEntry[] = [
   {
-    "name": "Aurum Atelier",
-    "slug": "aurum-atelier",
-    "tagline": "Slow jewellery, cast by hand in recycled gold.",
-    "industry": "Luxury & Jewellery",
-    "status": "live",
-    "year": 2026,
-    "tags": [
-      "dark",
-      "serif",
-      "editorial"
-    ],
-    "stack": [
-      "Next.js",
-      "Tailwind CSS",
-      "CSS scroll-driven animation"
-    ],
-    "accent": "#c8a25c",
-    "languages": [
-      "en"
-    ],
-    "pages": [
-      {
-        "path": "/",
-        "title": "Maison"
-      },
-      {
-        "path": "/collection",
-        "title": "Collection"
-      }
-    ],
-    "thumbnail": "/thumbs/aurum-atelier-desktop.jpg",
-    "credits": [
-      {
-        "what": "Cormorant Garamond (typeface)",
-        "author": "Christian Thalmann",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/cormorant-garamond"
-      },
-      {
-        "what": "Manrope (typeface)",
-        "author": "Mikhail Sharanda",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/manrope"
-      },
-      {
-        "what": "Gem illustrations",
-        "author": "Made in CSS for this demo",
-        "license": "Original"
-      }
-    ],
-    "concept": "A proof site for the dark end of the range: near-black paper, warm ivory type set in a high-contrast serif, and motion that only fades and rises, slowly. All artwork is CSS, so the page ships no images at all.",
-    "hasThumbnail": true
-  },
-  {
-    "name": "Byteloop",
-    "slug": "byteloop",
-    "tagline": "Event pipelines you can read like a log file.",
-    "industry": "Developer Tools",
-    "status": "wip",
-    "year": 2026,
-    "tags": [
-      "bright",
-      "mono",
-      "saas"
-    ],
-    "stack": [
-      "Next.js",
-      "Tailwind CSS",
-      "Motion"
-    ],
-    "accent": "#3b3bff",
-    "languages": [
-      "en"
-    ],
-    "pages": [
-      {
-        "path": "/",
-        "title": "Product"
-      },
-      {
-        "path": "/pricing",
-        "title": "Pricing"
-      }
-    ],
-    "thumbnail": "/thumbs/byteloop-desktop.jpg",
-    "credits": [
-      {
-        "what": "JetBrains Mono (typeface)",
-        "author": "JetBrains",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/jetbrains-mono"
-      },
-      {
-        "what": "Space Grotesk (typeface)",
-        "author": "Florian Karsten",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/space-grotesk"
-      },
-      {
-        "what": "Motion (animation library)",
-        "author": "Motion Division",
-        "license": "MIT",
-        "url": "https://motion.dev"
-      }
-    ],
-    "concept": "The bright end of the range: white paper, electric blue and acid lime, everything set in mono. The hero terminal is the only animated part, and it's the only place the Motion library loads.",
-    "hasThumbnail": true
-  },
-  {
     "name": "Kilnlight",
     "slug": "kilnlight",
     "tagline": "The home battery that keeps your sunshine for tonight.",
@@ -146,16 +37,10 @@ export const generatedSites: RegistryEntry[] = [
     "thumbnail": "/thumbs/kilnlight-desktop.jpg",
     "credits": [
       {
-        "what": "Inter (typeface)",
-        "author": "Rasmus Andersson",
+        "what": "Hanken Grotesk (typeface)",
+        "author": "Alfredo Marco Pradil",
         "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/inter"
-      },
-      {
-        "what": "Geist Mono (typeface)",
-        "author": "Vercel",
-        "license": "OFL-1.1",
-        "url": "https://fontsource.org/fonts/geist-mono"
+        "url": "https://fontsource.org/fonts/hanken-grotesk"
       },
       {
         "what": "Icons, logo, aurora",
@@ -163,7 +48,54 @@ export const generatedSites: RegistryEntry[] = [
         "license": "Original"
       }
     ],
-    "concept": "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, a gradient word in the headline, and the app itself as the hero image, a live energy panel instead of a screenshot. Everything is CSS and SVG; the only JavaScript is the ticking solar reading and the mock quote form.",
+    "concept": "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, and the app itself as the hero image. Reworked against the anti-slop research: no gradient word, no invented ratings or testimonials, no icon-chip cards, plain copy with prices on the first screen.",
+    "hasThumbnail": true
+  },
+  {
+    "name": "Tarrow Machine Works",
+    "slug": "tarrow",
+    "tagline": "A small CNC workshop making short runs of parts for scientific instrument makers.",
+    "industry": "Manufacturing",
+    "status": "wip",
+    "year": 2026,
+    "tags": [
+      "light",
+      "industrial",
+      "tables",
+      "interactive type",
+      "single page"
+    ],
+    "stack": [
+      "Next.js",
+      "Tailwind CSS",
+      "Canvas 2D"
+    ],
+    "accent": "#1d3a9e",
+    "languages": [
+      "en"
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "title": "Home"
+      }
+    ],
+    "thumbnail": "/thumbs/tarrow-desktop.jpg",
+    "credits": [
+      {
+        "what": "Archivo (typeface)",
+        "author": "Omnibus-Type",
+        "license": "OFL-1.1",
+        "url": "https://fontsource.org/fonts/archivo"
+      },
+      {
+        "what": "TechText (React Bits)",
+        "author": "David Haz",
+        "license": "MIT + Commons Clause",
+        "url": "https://reactbits.dev/text-animations/tech-text"
+      }
+    ],
+    "concept": "Built from the anti-slop research: the page reads like a workshop's own paperwork (spec tables, a drawing title block, measured figures). The one bold move is the shop's tolerance drawn as a dimensioned figure you can move the pointer over.",
     "hasThumbnail": true
   }
 ];

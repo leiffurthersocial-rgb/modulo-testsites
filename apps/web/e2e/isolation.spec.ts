@@ -5,22 +5,24 @@
 import { expect, test, type Page } from "@playwright/test";
 import { scopesInCss, watchConsole } from "./helpers";
 
+// Fixtures: a light site and a dark site with different fonts. B needs a "Pricing" link in its
+// main nav (step 5). If you change these sites' tokens or fonts, update the values here.
 const A = {
-  slug: "aurum-atelier",
-  font: "aurumSans",
-  bg: "rgb(13, 11, 9)",
-  token: "--site-bg",
-  value: "#0d0b09",
+  slug: "tarrow",
+  font: "tarrowArchivo",
+  fontPrefix: "tarrow",
+  bg: "rgb(232, 234, 231)",
+  value: "#e8eae7",
 };
 const B = {
-  slug: "byteloop",
-  font: "byteloopMono",
-  bg: "rgb(251, 251, 248)",
-  token: "--site-bg",
-  value: "#fbfbf8",
+  slug: "kilnlight",
+  font: "kilnSans",
+  fontPrefix: "kiln",
+  bg: "rgb(10, 10, 12)",
+  value: "#0a0a0c",
 };
 const HUB = { font: "hubGeist", bg: "rgb(244, 244, 241)" };
-const ALL_FONTS = [A.font, "aurumSerif", B.font, "byteloopGrotesk", HUB.font, "hubGeistMono"];
+const ALL_FONTS = [A.fontPrefix, B.fontPrefix, HUB.font, "hubGeistMono"];
 
 async function snapshot(page: Page) {
   return page.evaluate(() => {
@@ -87,7 +89,7 @@ test("hub → A → hub → B shows no CSS, font or token leakage", async ({ pag
     a.sheets.filter((s) => hub1.sheets.includes(s)),
     "shared stylesheets",
   ).toEqual([]);
-  onlyFonts(a.fonts, ["aurum"]);
+  onlyFonts(a.fonts, [A.fontPrefix]);
 
   // 3. Site A → hub via the demo note (plain <a>, full load)
   await mark(page);
@@ -119,7 +121,7 @@ test("hub → A → hub → B shows no CSS, font or token leakage", async ({ pag
   expect(b.hubPaper).toBe("");
   expect(await scopesInCss(page)).toEqual([B.slug]);
   expect(b.sheets.filter((s) => a.sheets.includes(s) || hub1.sheets.includes(s))).toEqual([]);
-  onlyFonts(b.fonts, ["byteloop"]);
+  onlyFonts(b.fonts, [B.fontPrefix]);
 
   // 5. Inside a site, navigation stays client-side (same root layout).
   await mark(page);

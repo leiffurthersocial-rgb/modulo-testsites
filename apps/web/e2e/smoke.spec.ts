@@ -29,8 +29,10 @@ test.describe("sites", () => {
       await expect(page.locator("[data-demo-note]")).toBeVisible();
       // Exactly one <h1>, and no horizontal overflow at this viewport.
       await expect(page.locator("h1")).toHaveCount(1);
+      // clientWidth, not innerWidth: on mobile emulation an overflowing page zooms out and
+      // innerWidth grows with it, hiding the overflow.
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow, "horizontal overflow (px)").toBeLessThanOrEqual(0);
       expect(problems).toEqual([]);

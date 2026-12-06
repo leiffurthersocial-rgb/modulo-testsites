@@ -1,0 +1,183 @@
+import { pageMetadata } from "@modulo/core/seo";
+import { ButtonLink } from "../components/button";
+import { QuoteForm } from "../components/quote-form";
+import { content } from "../content/site";
+import { archivoFamily } from "../fonts";
+import { href } from "../lib/routes";
+import { ToleranceFigure } from "../motion/tolerance-figure";
+
+export const metadata = pageMetadata(
+  "CNC parts for scientific instrument makers",
+  "Tarrow Machine Works machines 1 to 200 parts in aluminium, stainless steel, titanium and PEEK, with a measured inspection report for every batch.",
+);
+
+const section = "scroll-mt-6 border-line border-t";
+const inner = "wrap py-[clamp(3.5rem,8vw,6.5rem)]";
+
+function Table({
+  columns,
+  rows,
+}: {
+  columns: readonly string[];
+  rows: readonly (readonly string[])[];
+}) {
+  return (
+    <div className="bg-surface border-line rounded-card overflow-x-auto border">
+      <table className="w-full min-w-[34rem] border-collapse text-left text-[15px]">
+        <thead>
+          <tr className="text-muted border-line border-b">
+            {columns.map((c, i) => (
+              <th
+                key={c}
+                scope="col"
+                className={`px-4 py-3 font-medium ${i >= 2 ? "text-right" : ""}`}
+              >
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r[0]} className="border-line border-b last:border-b-0">
+              {r.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-4 py-3.5 font-semibold">
+                    {cell}
+                  </th>
+                ) : (
+                  <td
+                    key={i}
+                    className={`px-4 py-3.5 ${i >= 2 ? "t-fig text-right whitespace-nowrap" : "text-muted"}`}
+                  >
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function Home() {
+  const { hero, tolerance, parts, process, machines, prices, quote } = content;
+  const home = href("/");
+
+  return (
+    <>
+      {/* Hero: what is sold, to whom, and three hard facts. Left-aligned, no centred stack. */}
+      <section className="wrap grid gap-10 pt-[clamp(3rem,8vw,6rem)] pb-12 lg:grid-cols-[1fr_17rem] lg:items-end lg:gap-16">
+        <div>
+          <h1 className="t-h1 max-w-[14ch]">{hero.title}</h1>
+          <p className="t-lead text-muted mt-6 max-w-[38rem]">{hero.lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href={`${home}#quote`}>{content.action}</ButtonLink>
+            <ButtonLink href={`${home}#prices`} variant="outline">
+              {hero.secondary}
+            </ButtonLink>
+          </div>
+        </div>
+        <dl className="border-fg/80 grid border-l pl-5 text-[15px]">
+          {hero.facts.map((f) => (
+            <div key={f.term} className="py-2">
+              <dt className="text-muted">{f.term}</dt>
+              <dd className="t-fig text-lg font-semibold">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* The one bold move: the tolerance as a dimensioned figure. */}
+      <section aria-label="Standard tolerance" className="border-line border-t">
+        <ToleranceFigure figure={tolerance.figure} fontFamily={archivoFamily} />
+        <div className="wrap flex flex-col gap-2 pb-10 sm:flex-row sm:items-baseline sm:justify-between">
+          <p className="max-w-[36rem] text-[1.05rem] font-medium">{tolerance.text}</p>
+          <p className="text-muted text-sm max-sm:hidden">{tolerance.hint}</p>
+        </div>
+      </section>
+
+      <section id="parts" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{parts.title}</h2>
+              <p className="text-muted mt-4">{parts.intro}</p>
+            </div>
+            <div>
+              <Table columns={parts.columns} rows={parts.rows} />
+              <p className="text-muted mt-3 text-sm">{parts.note}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" className={section}>
+        <div className={inner}>
+          <h2 className="t-h2">{process.title}</h2>
+          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+            {process.steps.map((s, i) => (
+              <li key={s.title} className="border-fg/80 border-t-2 pt-4">
+                <span className="t-fig text-accent text-[2rem] leading-none font-[650] [font-stretch:80%]">
+                  {i + 1}
+                </span>
+                <h3 className="t-h3 mt-3">{s.title}</h3>
+                <p className="text-muted mt-2 text-[15px]">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="machines" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{machines.title}</h2>
+              <p className="text-muted mt-4">{machines.intro}</p>
+            </div>
+            <dl className="divide-line border-line divide-y border-y">
+              {machines.items.map((m) => (
+                <div key={m.name} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
+                  <dt className="font-semibold">{m.name}</dt>
+                  <dd className="t-fig text-muted">{m.spec}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="prices" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{prices.title}</h2>
+              <p className="text-muted mt-4">{prices.intro}</p>
+            </div>
+            <div>
+              <Table columns={prices.columns} rows={prices.rows} />
+              <p className="mt-3 text-sm">{prices.setup}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" className={section}>
+        <div className={inner}>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 className="t-h2">{quote.title}</h2>
+              <p className="text-muted mt-4">{quote.intro}</p>
+            </div>
+            <div className="bg-surface border-line rounded-card border p-[clamp(1.25rem,3vw,2rem)]">
+              <QuoteForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

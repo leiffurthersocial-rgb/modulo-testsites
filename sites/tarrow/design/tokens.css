@@ -1,0 +1,21 @@
+/*
+ * Design tokens for Tarrow Machine Works. Scoped to the site wrapper, never :root.
+ * Palette from the workshop: bar-stock aluminium grey, graphite pencil, engineer's marking blue,
+ * brass shim. See SITE.md for the reasoning and contrast checks.
+ */
+[data-site="tarrow"] {
+  --site-bg: #e8eae7; /* aluminium: ground */
+  --site-surface: #f3f4f2; /* drawing paper: tables, form */
+  --site-fg: #1c2023; /* graphite: text (13.6:1 on bg) */
+  --site-muted: #555c62; /* pencil: secondary text (5.6:1) */
+  --site-line: #c5c9c6; /* scribed line: rules and borders */
+  --site-accent: #1d3a9e; /* engineer's blue: actions, links (8.1:1) */
+  --site-accent-fg: #ffffff;
+  --site-brass: #8a5d12; /* brass: construction marks only (4.8:1) */
+
+  --site-font-display: var(--nf-archivo), ui-sans-serif, system-ui, sans-serif;
+  --site-font-body: var(--nf-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 3px;
+  --site-ease: cubic-bezier(0.3, 0.6, 0.2, 1);
+}

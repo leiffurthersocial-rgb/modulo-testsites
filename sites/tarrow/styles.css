@@ -1,0 +1,107 @@
+/*
+ * Tarrow Machine Works — the site's one and only Tailwind build.
+ * source(none) turns off automatic detection; we scan this package's src/ only,
+ * so classes used by the hub or other sites never end up in this bundle.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@import "./design/tokens.css";
+
+/*
+ * Drop Tailwind's default palette and font stacks: the site only gets its own tokens.
+ * Utilities point at the scoped --site-* variables (see tokens.css), which only resolve
+ * inside [data-site="tarrow"].
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-surface: var(--site-surface);
+  --color-fg: var(--site-fg);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-fg: var(--site-accent-fg);
+  --color-brass: var(--site-brass);
+
+  --font-display: var(--site-font-display);
+  --font-body: var(--site-font-body);
+
+  --radius-card: var(--site-radius);
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  [data-site="tarrow"] {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-site="tarrow"] h1,
+  [data-site="tarrow"] h2,
+  [data-site="tarrow"] h3 {
+    text-wrap: balance;
+  }
+
+  [data-site="tarrow"] :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="tarrow"] *,
+    [data-site="tarrow"] *::before,
+    [data-site="tarrow"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Type scale: 1.333 (perfect fourth) from 17px. Headings use the narrower cuts of Archivo. */
+@layer components {
+  .t-h1 {
+    font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.75rem);
+    line-height: 1;
+    font-weight: 620;
+    font-stretch: 78%;
+    letter-spacing: -0.022em;
+  }
+  .t-h2 {
+    font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.65rem);
+    line-height: 1.05;
+    font-weight: 600;
+    font-stretch: 82%;
+    letter-spacing: -0.015em;
+  }
+  .t-h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 600;
+    font-stretch: 90%;
+  }
+  .t-lead {
+    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+    line-height: 1.45;
+  }
+  .t-fig {
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+}
