@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cx } from "@modulo/core";
 import { Aurora } from "../components/aurora";
 import { QuoteForm } from "../components/quote-form";
 import { content } from "../content/site";
@@ -29,19 +28,11 @@ export default function PricingPage() {
           {c.plans.map((p) => (
             <li
               key={p.name}
-              className={cx(
-                "rounded-card relative flex flex-col border p-7",
-                p.highlight ? "border-accent/40 bg-accent/[0.07]" : "border-line bg-surface",
-              )}
+              className="rounded-card border-line bg-surface flex flex-col border p-7"
             >
-              {p.highlight && (
-                <span className="bg-accent text-accent-fg absolute -top-3 left-7 rounded-full px-2.5 py-0.5 text-[12px] font-medium">
-                  Most chosen
-                </span>
-              )}
               <h2 className="text-[17px] font-semibold">{p.name}</h2>
-              <p className="text-faint mt-1 font-mono text-[12px]">{p.capacity}</p>
-              <p className="mt-6 text-[40px] leading-none font-semibold tracking-tight">
+              <p className="text-muted mt-1 text-[15px] tabular-nums">{p.capacity}</p>
+              <p className="mt-6 text-[40px] leading-none font-semibold tracking-tight tabular-nums">
                 {p.price}
               </p>
               <p className="text-muted mt-2 text-[14px]">{p.note}</p>
@@ -56,7 +47,7 @@ export default function PricingPage() {
             </li>
           ))}
         </ul>
-        <p className="text-faint mt-6 text-center font-mono text-[12px]">{c.note}</p>
+        <p className="text-muted mt-6 text-center text-[14px]">{c.note}</p>
       </section>
 
       <section id="quote" className="border-line scroll-mt-24 border-t">

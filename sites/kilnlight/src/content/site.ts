@@ -1,7 +1,7 @@
 // All copy lives here (typed). Kilnlight, its customers and its numbers are fictional.
 export const content = {
   nav: [
-    { label: "Product", path: "/#features" },
+    { label: "Battery", path: "/#features" },
     { label: "How it works", path: "/#how" },
     { label: "Pricing", path: "/pricing" },
     { label: "FAQ", path: "/pricing#faq" },
@@ -9,27 +9,22 @@ export const content = {
   headerCta: { label: "Get a quote", path: "/pricing#quote" },
 
   home: {
-    badge: "2026 — now with storm-ready backup",
-    title: { before: "Sunlight by day,", highlight: "power", after: "all night." },
-    body: "Kilnlight is the home battery that learns your day. It stores every spare watt your panels make, runs your evenings on sunshine, and keeps the lights on when the grid goes dark.",
+    title: "Solar batteries for family homes",
+    body: "Kilnlight stores what your panels make during the day and runs your home on it in the evening. If the grid goes down, your lights stay on.",
     ctas: [
-      { label: "Get a free quote", path: "/pricing#quote", icon: "sun" },
-      { label: "Book a roof survey", path: "/pricing#quote", icon: "calendar" },
+      { label: "Get a quote", path: "/pricing#quote", variant: "light" },
+      { label: "See prices", path: "/pricing", variant: "ghost" },
     ],
-    reassurance: ["No deposit", "Installed in a day", "15-year warranty"],
+    facts: [
+      { k: "From", v: "€6,900 installed" },
+      { k: "Install", v: "one day" },
+      { k: "Warranty", v: "15 years" },
+    ],
 
     panel: {
-      query: "tonight's forecast",
-      chip: "Live",
+      title: "Tonight",
       rows: [
-        {
-          icon: "sun",
-          label: "Solar producing",
-          value: "4.8",
-          unit: "kW",
-          live: true,
-          active: true,
-        },
+        { icon: "sun", label: "Solar producing", value: "4.8", unit: "kW", active: true },
         {
           icon: "battery",
           label: "Battery charged to",
@@ -38,97 +33,73 @@ export const content = {
           note: "11.2 kWh stored",
         },
         { icon: "grid", label: "Exporting to the grid", value: "1.3", unit: "kW" },
-        { icon: "moon", label: "Tonight covered until", value: "07:40", unit: "" },
+        { icon: "moon", label: "Home covered until", value: "07:40", unit: "" },
       ],
       footer: [
-        { k: "Today", v: "32.4 kWh made" },
-        { k: "Self-powered", v: "91%" },
+        { k: "Made today", v: "32.4 kWh" },
+        { k: "From your own solar", v: "91%" },
       ],
+      label: "Example screen from the Kilnlight app on a sunny day",
     },
 
-    badge2: { kicker: "Rated by owners", title: "4.9 / 5 from 12,400 homes" },
-
-    stats: [
-      { v: "38,000", k: "homes running on Kilnlight" },
-      { v: "1 day", k: "typical install, survey to switch-on" },
-      { v: "72%", k: "average drop in grid bills" },
-      { v: "0.4 s", k: "switch-over when the grid fails" },
-    ],
-
     features: {
-      eyebrow: "Product",
-      title: "A battery that thinks in days, not watts.",
+      title: "What the battery does",
+      intro: "One unit on the wall, one app. These are the things it handles without you.",
       items: [
         {
-          icon: "spark",
-          title: "Learns your day",
-          body: "After two weeks it knows when you cook, charge the car and sleep, and saves sunshine for exactly then.",
+          title: "Saves solar for when you use it",
+          body: "After two weeks it knows when you cook, charge the car and sleep, and keeps enough stored for those hours.",
         },
         {
-          icon: "shield",
-          title: "Storm mode",
-          body: "When a storm warning lands for your area, it tops up from the grid overnight so you ride out any outage.",
+          title: "Keeps the power on in a cut",
+          body: "It switches your home over in 0.4 seconds. When a storm warning is issued for your area, it charges up the night before.",
         },
         {
-          icon: "grid",
-          title: "Sells at the peak",
-          body: "Spare energy goes back to the grid when prices are highest, automatically, within the limits you set.",
+          title: "Sells spare energy at the best price",
+          body: "Extra power goes back to the grid when the price is highest, within limits you set in the app.",
         },
         {
-          icon: "wave",
-          title: "Quiet as a fridge",
-          body: "Fanless, 28 dB, and slim enough for a hallway. No humming garage box.",
+          title: "Fits in a hallway",
+          body: "Fanless and 28 dB, about as loud as a fridge. 18 cm deep.",
         },
         {
-          icon: "phone",
-          title: "One app, one wall display",
-          body: "See every watt live, or glance at the e-ink wall display by the door.",
+          title: "Shows you every reading",
+          body: "Live figures in the app, and a small e-ink display by the door.",
         },
         {
-          icon: "stack",
-          title: "Grows with you",
-          body: "Start at 10 kWh and stack modules up to 40 kWh when the heat pump or EV arrives.",
+          title: "Grows in 10 kWh steps",
+          body: "Start at 10 kWh and add modules up to 40 kWh when a heat pump or an electric car arrives.",
         },
       ],
     },
 
     how: {
-      eyebrow: "How it works",
-      title: "From roof survey to running on sunshine in a week.",
+      title: "From survey to switch-on",
       steps: [
         {
-          n: "01",
-          title: "Remote survey",
-          body: "Send a few photos of your roof and fuse box. You get a fixed quote within 48 hours.",
+          title: "Send photos of your roof and fuse box",
+          body: "We use them for a remote survey and send a fixed quote within 48 hours.",
         },
         {
-          n: "02",
-          title: "Installed in a day",
-          body: "One certified crew, one visit. Panels, battery and display, tidied away by evening.",
+          title: "One crew installs it in a day",
+          body: "Panels, battery and display, fitted and tested in one visit.",
         },
         {
-          n: "03",
-          title: "Live on sunshine",
-          body: "Kilnlight starts learning that night. Most homes are 80%+ self-powered in the first month.",
+          title: "It learns your home",
+          body: "The battery starts adjusting to your routine the first night. You can change any setting in the app.",
         },
       ],
     },
 
-    quote: {
-      text: "Our last grid bill was €11. The battery just quietly does its thing, and the storm in March was the first outage our kids slept straight through.",
-      by: "Ines R.",
-      where: "Kilnlight Duo owner since 2025",
-    },
-
     final: {
-      title: "Keep the sun you already have.",
-      body: "Get a fixed quote in 48 hours. No deposit, no pushy calls.",
-      cta: { label: "Get a free quote", path: "/pricing#quote" },
+      title: "Get a fixed price for your home",
+      body: "Send a few details and roof photos. The quote arrives within 48 hours and doesn't change after the survey.",
+      cta: { label: "Get a quote", path: "/pricing#quote" },
     },
   },
 
   pricing: {
-    title: "Simple systems, fixed prices.",
+    title: "Kilnlight prices",
     intro: "Every price includes installation, the app, the wall display and a 15-year warranty.",
     plans: [
       {
@@ -137,7 +108,6 @@ export const content = {
         price: "€6,900",
         note: "Small homes, apartments with a roof",
         features: ["Up to 5 kW solar", "Storm mode", "App + wall display"],
-        highlight: false,
       },
       {
         name: "Kilnlight Duo",
@@ -150,7 +120,6 @@ export const content = {
           "Whole-home backup",
           "EV charging schedule",
         ],
-        highlight: true,
       },
       {
         name: "Whole Home",
@@ -158,7 +127,6 @@ export const content = {
         price: "Custom",
         note: "Heat pumps, two EVs, workshops",
         features: ["Up to 20 kW solar", "Three-phase support", "Dedicated energy adviser"],
-        highlight: false,
       },
     ],
     faq: [
@@ -180,13 +148,13 @@ export const content = {
       },
     ],
     form: {
-      title: "Get a free quote",
-      body: "Tell us a little about your home. We'll reply with a fixed price in 48 hours.",
+      title: "Get a quote",
+      body: "Tell us about your home. We reply with a fixed price within 48 hours.",
       fields: { name: "Your name", email: "Email", postcode: "Postcode", roof: "Roof type" },
       roofs: ["Pitched tiles", "Pitched metal", "Flat roof", "Not sure"],
-      submit: "Request my quote",
+      submit: "Send for a quote",
     },
-    note: "All products, prices and reviews on this site are fictional.",
+    note: "Kilnlight and its prices are fictional.",
   },
 
   footer: {
@@ -194,16 +162,4 @@ export const content = {
   },
 } as const;
 
-export type IconName =
-  | "sun"
-  | "calendar"
-  | "battery"
-  | "grid"
-  | "moon"
-  | "spark"
-  | "shield"
-  | "wave"
-  | "phone"
-  | "stack"
-  | "search"
-  | "star";
+export type IconName = "sun" | "battery" | "grid" | "moon";

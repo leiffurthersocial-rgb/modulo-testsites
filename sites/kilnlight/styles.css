@@ -36,7 +36,6 @@
 
   --font-display: var(--site-font-display);
   --font-body: var(--site-font-body);
-  --font-mono: var(--site-font-mono);
 
   --radius-card: var(--site-radius);
   --ease-site: var(--site-ease);
@@ -133,18 +132,6 @@
     to {
       transform: translate3d(-8%, 4%, 0) scale(0.94);
     }
-  }
-
-  [data-site="kilnlight"] .text-gradient {
-    background: linear-gradient(
-      100deg,
-      var(--site-grad-from),
-      var(--site-grad-via) 55%,
-      var(--site-grad-to)
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
   }
 
   [data-site="kilnlight"] .glass {

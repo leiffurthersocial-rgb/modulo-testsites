@@ -18,19 +18,13 @@ export default defineSite({
   thumbnail: "/thumbs/kilnlight-desktop.jpg",
   credits: [
     {
-      what: "Inter (typeface)",
-      author: "Rasmus Andersson",
+      what: "Hanken Grotesk (typeface)",
+      author: "Alfredo Marco Pradil",
       license: "OFL-1.1",
-      url: "https://fontsource.org/fonts/inter",
-    },
-    {
-      what: "Geist Mono (typeface)",
-      author: "Vercel",
-      license: "OFL-1.1",
-      url: "https://fontsource.org/fonts/geist-mono",
+      url: "https://fontsource.org/fonts/hanken-grotesk",
     },
     { what: "Icons, logo, aurora", author: "Original for this demo", license: "Original" },
   ],
   concept:
-    "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, a gradient word in the headline, and the app itself as the hero image, a live energy panel instead of a screenshot. Everything is CSS and SVG; the only JavaScript is the ticking solar reading and the mock quote form.",
+    "A dark 'aurora' product page for a home battery: drifting ember-coloured light behind a floating pill nav, and the app itself as the hero image. Reworked against the anti-slop research: no gradient word, no invented ratings or testimonials, no icon-chip cards, plain copy with prices on the first screen.",
 });

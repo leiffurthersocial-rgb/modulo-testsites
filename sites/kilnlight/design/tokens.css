@@ -21,14 +21,8 @@
   --site-ember-amber: #c99a3c;
   --site-ember-deep: #4a1410;
 
-  /* Gradient word in the headline */
-  --site-grad-from: #f8d3a3;
-  --site-grad-via: #f0935f;
-  --site-grad-to: #e5534b;
-
   --site-font-display: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
   --site-font-body: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
-  --site-font-mono: var(--nf-mono), ui-monospace, monospace;
 
   --site-radius: 14px;
   --site-ease: cubic-bezier(0.22, 1, 0.36, 1);

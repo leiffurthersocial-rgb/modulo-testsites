@@ -18,9 +18,9 @@ export function SiteHeader() {
           <Logo />
           Kilnlight
         </Link>
-        <ul className="hidden items-center md:flex">
+        <ul className="flex items-center">
           {content.nav.map((item) => (
-            <li key={item.path}>
+            <li key={item.path} className={item.path === "/pricing" ? "" : "max-md:hidden"}>
               <Link
                 href={href(item.path)}
                 className="text-muted hover:text-fg rounded-full px-3 py-2 text-[14px] transition-colors duration-200"
