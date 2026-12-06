@@ -1,0 +1,97 @@
+/*
+ * Ostrel Glass Foundry — the site's one and only Tailwind build.
+ * source(none) turns off automatic detection; we scan this package's src/ only,
+ * so classes used by the hub or other sites never end up in this bundle.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+
+@import "./design/tokens.css";
+
+/*
+ * Drop Tailwind's default palette and font stacks: the site only gets its own tokens.
+ * Utilities point at the scoped --site-* variables (see tokens.css), which only resolve
+ * inside [data-site="ostrel"].
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-surface: var(--site-surface);
+  --color-fg: var(--site-fg);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-fg: var(--site-accent-fg);
+  --color-hot: var(--site-hot);
+
+  --font-display: var(--site-font-display);
+  --font-body: var(--site-font-body);
+
+  --radius-card: var(--site-radius);
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  [data-site="ostrel"] {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+
+  [data-site="ostrel"] h1,
+  [data-site="ostrel"] h2,
+  [data-site="ostrel"] h3 {
+    text-wrap: balance;
+  }
+
+  [data-site="ostrel"] :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-site="ostrel"] *,
+    [data-site="ostrel"] *::before,
+    [data-site="ostrel"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+  }
+  /* Bodoni at display sizes: optical size follows the font size, weight stays light. */
+  .t-display {
+    font-family: var(--site-font-display);
+    font-weight: 500;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+  }
+  .t-h1 {
+    font-size: clamp(2.7rem, 1.5rem + 4.2vw, 5.1rem);
+  }
+  .t-h2 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.8rem);
+  }
+  /* Lining figures only: Schibsted's tabular set also widens the comma and full stop. */
+  .t-fig {
+    font-variant-numeric: lining-nums;
+  }
+}

@@ -1,0 +1,21 @@
+/*
+ * Design tokens for Ostrel Glass Foundry. Scoped to the site wrapper, never :root.
+ * Dark because the product is seen lit from below: a street or basement at night.
+ * Contrast checked against #0b0e0f (see SITE.md).
+ */
+[data-site="ostrel"] {
+  --site-bg: #0b0e0f; /* wet basalt at night */
+  --site-surface: #141a1b; /* cards, form */
+  --site-fg: #ece8df; /* paper white, 15.9:1 */
+  --site-muted: #9ba5a2; /* 7.4:1 */
+  --site-line: #263032;
+  --site-accent: #bfe6de; /* sea-glass glow: buttons, the one highlight */
+  --site-accent-fg: #0b0e0f;
+  --site-hot: #e8a54b; /* hot glass: only the furnace temperature */
+
+  --site-font-display: var(--nf-display), ui-serif, Georgia, serif;
+  --site-font-body: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+
+  --site-radius: 4px;
+  --site-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
