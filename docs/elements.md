@@ -3,10 +3,30 @@
 Elements the owner has picked for use in sites. When building or polishing a site, check this list
 first and suggest an element where it fits the brief.
 
-How to use one in a site:
+Source code for saved elements lives in `docs/elements/<name>/`.
 
-1. Get the component's code (if it isn't saved below, ask the owner to paste it, or install it from
-   the source if the source is reachable). Never reconstruct it from memory.
+## Getting React Bits code
+
+The owner can send just the usage snippet or a reactbits.dev link: that's enough. reactbits.dev itself
+is blocked from cloud containers, but the source is on GitHub and raw GitHub files load:
+
+```
+https://raw.githubusercontent.com/DavidHDev/react-bits/main/src/ts-tailwind/<Category>/<Name>/<Name>.tsx
+```
+
+A link maps to that path: `reactbits.dev/text-animations/masked-heading` → `TextAnimations/MaskedHeading`,
+`reactbits.dev/backgrounds/soft-aurora` → `Backgrounds/SoftAurora`. Other categories: `Animations`,
+`Components`. Use `ts-tailwind` (or `ts-default` if there is no Tailwind variant). Download into a
+scratch folder, read it (no network calls, no `eval`, sane reduced-motion handling), list its imports,
+then save it under `docs/elements/<name>/` and add an entry below.
+
+License: **MIT + Commons Clause** (David Haz). Fine to use in sites; the component itself may not be
+resold.
+
+## Using one in a site
+
+1. Copy the saved code from `docs/elements/<name>/` (never reconstruct it from memory; if it isn't
+   saved, fetch it as above or ask the owner to paste it).
 2. Put it in `sites/<slug>/src/motion/` (animated/WebGL) or `src/components/`, as TypeScript.
 3. Re-theme it with the site's tokens; add its dependencies to the site's own `package.json`.
 4. Load heavy ones (WebGL, canvas) with `next/dynamic` from a client component, add a
