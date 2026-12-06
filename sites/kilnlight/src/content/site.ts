@@ -2,7 +2,7 @@
 export const content = {
   nav: [
     { label: "Battery", path: "/#features" },
-    { label: "How it works", path: "/#how" },
+    { label: "A day", path: "/#day" },
     { label: "Pricing", path: "/pricing" },
     { label: "FAQ", path: "/pricing#faq" },
   ],
@@ -40,6 +40,12 @@ export const content = {
         { k: "From your own solar", v: "91%" },
       ],
       label: "Example screen from the Kilnlight app on a sunny day",
+    },
+
+    day: {
+      title: "A day on one battery",
+      intro:
+        "Drag through a sunny June day in a family home with Kilnlight Duo, or press play. The numbers are a simulation, worked out step by step for every 15 minutes.",
     },
 
     features: {

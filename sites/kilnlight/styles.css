@@ -150,3 +150,40 @@
       0 0 0 1px rgb(255 255 255 / 0.1);
   }
 }
+
+/* Range input for the day explorer: a thin track with an ember thumb. */
+@layer components {
+  [data-site="kilnlight"] .kl-range {
+    appearance: none;
+    height: 28px;
+    background: transparent;
+    cursor: pointer;
+  }
+  [data-site="kilnlight"] .kl-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--site-surface-2);
+  }
+  [data-site="kilnlight"] .kl-range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--site-surface-2);
+  }
+  [data-site="kilnlight"] .kl-range::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--site-accent);
+    border: 3px solid var(--site-bg);
+    box-shadow: 0 0 0 1px var(--site-accent);
+  }
+  [data-site="kilnlight"] .kl-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--site-accent);
+    border: 3px solid var(--site-bg);
+  }
+}
