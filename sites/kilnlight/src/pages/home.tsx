@@ -4,7 +4,7 @@ import { ButtonLink } from "../components/button";
 import { content } from "../content/site";
 import { href } from "../lib/routes";
 import { EnergyPanel } from "../sections/energy-panel";
-import { DayExplorer } from "../motion/day-explorer";
+import { DayScroll } from "../motion/day-scroll";
 import { HeroLight } from "../motion/hero-light";
 
 export const metadata: Metadata = {
@@ -55,17 +55,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="day" className="border-line scroll-mt-24 border-y">
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
-          <div className="max-w-2xl">
-            <h2 className={h2}>{c.day.title}</h2>
-            <p className="text-muted mt-5 text-[17px] leading-relaxed">{c.day.intro}</p>
-          </div>
-          <div className="mt-14">
-            <DayExplorer />
-          </div>
-        </div>
-      </section>
+      <DayScroll title={c.day.title} intro={c.day.intro} />
 
       <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 sm:py-32">
         <div className="grid gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16">

@@ -45,7 +45,7 @@ export const content = {
     day: {
       title: "A day on one battery",
       intro:
-        "Drag through a sunny June day in a family home with Kilnlight Duo, or press play. The numbers are a simulation, worked out step by step for every 15 minutes.",
+        "Scroll through a sunny June day in a family home with Kilnlight Duo. The numbers are a simulation, worked out for every 15 minutes, and the picture is drawn from them.",
     },
 
     features: {
